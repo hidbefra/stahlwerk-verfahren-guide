@@ -672,20 +672,20 @@
             </svg>`
         };
 
-        // 1. EXAKTE STAHLWERK-VERFAHRENSDATENBANK (9 Verfahren + echte Produktlinks)
+        // 1. STAHLWERK-VERFAHRENSDATENBANK (9 Verfahren mit verfügbaren Produktlinks)
         const processesData = [
             {
                 id: 'wig-acdc',
                 category: 'schweissen',
                 name: 'WIG AC/DC (HF-Zündung)',
                 shortDesc: 'Der Alleskönner für optisch perfekte Nähte – inklusive Aluminium dank Wechselstrom (AC).',
-                devices: ['AC/DC WIG 200 Puls Pro', 'AC/DC WIG 200 ST'],
+                devices: ['AC/DC WIG 200 Puls Pro Digital', 'AC/DC WIG 200 ST IGBT'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/wig-ac-dc-puls-alu-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/acdc-wig-200-st-kombi-schweissgeraet'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-schutzgas-schweissgerat-ac-dc-wig-200-puls-pro-digital-igbt-inverter-mit-200-ampere-arc-mma-funktion-job-speicher-puls-und-spot-funktion-geeignet-fur-alu-und-dunnblech',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-schweissgerat-acdc-wig-200-st-igbt-kombischweissgerat-kombi-schweissanlage-mit-200-a-wig-mma-alu-geeignet'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/acdc-wig-200-st-kombi-schweissgeraet',
-                categoryUrl: 'https://www.stahlwerk-schweissgeraete.de/wig-ac-dc-puls-alu-schweissanlagen',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-schutzgas-schweissgerat-ac-dc-wig-200-puls-pro-digital-igbt-inverter-mit-200-ampere-arc-mma-funktion-job-speicher-puls-und-spot-funktion-geeignet-fur-alu-und-dunnblech',
+                categoryUrl: 'https://stahlwerk-schweiz.ch/collections/wig-ac-dc-schweissgerate',
                 materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
                 thickness: '0,5 – 6 mm (bis 8 mm mit Vorwärmen)',
                 consumablesShort: ['Argon 4.6', 'Wolframelektrode', 'Schweißstab'],
@@ -699,12 +699,12 @@
                 category: 'schweissen',
                 name: 'WIG DC (HF-Zündung)',
                 shortDesc: 'Präzises WIG-Schweißen für Stahl, Edelstahl und Kupfer – ohne Alu-Funktion.',
-                devices: ['DC WIG 200 ST', 'DC WIG 200 Puls Pro'],
+                devices: ['DC WIG 200 ST (2026 Vollausstattung Set)'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-dc-wig-200-st-2026-vollaustattung-set-kombi-wig-schweissgerat-mit-200-a-und-mma-schweissen-von-stahl-edelstahl-uvm-kein-alu-schweissen'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-dc-wig-200-st-2026-vollaustattung-set-kombi-wig-schweissgerat-mit-200-a-und-mma-schweissen-von-stahl-edelstahl-uvm-kein-alu-schweissen',
+                categoryUrl: 'https://stahlwerk-schweiz.ch/collections/wig-dc-mit-cut-plasmaschneider',
                 materials: ['stahl', 'edelstahl', 'kupfer'],
                 thickness: '0,5 – 6 mm',
                 consumablesShort: ['Argon 4.6', 'Wolframelektrode', 'Schweißstab'],
@@ -718,13 +718,12 @@
                 category: 'schweissen',
                 name: 'Lift-TIG (Kontaktzündung)',
                 shortDesc: 'WIG-Funktion für kompakte MMA-, FLUX- & MIG-Geräte per kurzem Anstreichen.',
-                devices: ['ARC 200 Synergic Pro', 'Mini FLUX 120 ST', 'MIG/MAG 160 M'],
+                devices: ['ARC 200 Puls Pro', 'Mini FLUX 120 ST'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-arc-200-puls-pro-elektroden-schweissgerat-kompakter-mma-e-hand-lift-tig-inverter-mit-200-ampere-igbt-technologie-und-puls-funktion',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-mini-flux-120-st-fulldraht-schweissgerat-mit-vollsynergischem-drahtvorschub-fur-06-08-09-10-mm-schweissdraht-kompakter-inverter-mit-echten-120-ampere-zum-schweissen-ohne-schutzgas'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-arc-200-puls-pro-elektroden-schweissgerat-kompakter-mma-e-hand-lift-tig-inverter-mit-200-ampere-igbt-technologie-und-puls-funktion',
                 materials: ['stahl', 'edelstahl'],
                 thickness: '0,8 – 5 mm',
                 consumablesShort: ['Argon 4.6', 'WP-17V Brenner', 'Wolframelektrode'],
@@ -738,13 +737,14 @@
                 category: 'schweissen',
                 name: 'MIG / MAG Schutzgasschweißen',
                 shortDesc: 'Schnell, kraftvoll & einhändig – der Werkstatt-Klassiker inklusive MIG-Löten (CuSi3).',
-                devices: ['MIG/MAG 200 ST Digital', 'MIG/MAG 160 M', 'MIG/MAG 200 Puls Pro'],
+                devices: ['MIG/MAG 160 M', 'MIG/MAG 200 ST Digital', 'MIG/MAG 155 ST', 'MIG 270 Puls Pro'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen'
+                    'https://www.stahlwerk-schweissgeraete.de/stahlwerk-mig-mag-160-m-5-in-1-kombischweissgeraet',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-schweissgerat-mig-mag-200-st-digital-vollausstattung-igbt-schutzgas-schweissgerat-inverter-mit-200-a-spot-funktion-synergischem-drahtvorschub-flux-und-mma-arc-funktion',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-schweissgerat-mig-mag-155-st-igbt-mit-synergischem-drahtvorschub-und-echten-155-ampere-schutzgasschweissgerat-mit-mma-e-hand',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-schweissgerat-mig-270-puls-pro-4-in-1-schutzgas-schweissgerat-mit-pulsfunktion-inverter-mit-270-a-spot-funktion-synergischem-drahtvorschub-4-rollen-antrieb-flux-lift-tig-und-mma-arc-funktion-puls-alu-schweissfunktion'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/stahlwerk-mig-mag-160-m-5-in-1-kombischweissgeraet',
                 materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
                 thickness: '0,8 – 10 mm',
                 consumablesShort: ['Mischgas / Argon', 'Drahtrolle', 'CuSi3 (Löten)'],
@@ -758,12 +758,11 @@
                 category: 'schweissen',
                 name: 'FLUX (Fülldraht ohne Gas)',
                 shortDesc: 'Wie MIG/MAG, aber ganz ohne Gasflasche – ideal für draußen, Wind & Montage.',
-                devices: ['Mini FLUX 120 ST Digital', 'Flux 160 ST Digital'],
+                devices: ['Mini FLUX 120 ST'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-mini-flux-120-st-fulldraht-schweissgerat-mit-vollsynergischem-drahtvorschub-fur-06-08-09-10-mm-schweissdraht-kompakter-inverter-mit-echten-120-ampere-zum-schweissen-ohne-schutzgas'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-mini-flux-120-st-fulldraht-schweissgerat-mit-vollsynergischem-drahtvorschub-fur-06-08-09-10-mm-schweissdraht-kompakter-inverter-mit-echten-120-ampere-zum-schweissen-ohne-schutzgas',
                 materials: ['stahl'],
                 thickness: '1 – 5 mm',
                 consumablesShort: ['Fülldrahtrolle', 'Kein Gas nötig!'],
@@ -777,12 +776,12 @@
                 category: 'schweissen',
                 name: 'MMA / E-Hand (ARC)',
                 shortDesc: 'Robustes Elektrodenschweißen ohne Gasflasche – perfekt für Baustelle & Reparaturen.',
-                devices: ['ARC 160 MD', 'ARC 200 Synergic Pro'],
+                devices: ['ARC 200 Puls Pro', 'ARC 270 ST'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
-                    'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-arc-200-puls-pro-elektroden-schweissgerat-kompakter-mma-e-hand-lift-tig-inverter-mit-200-ampere-igbt-technologie-und-puls-funktion',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-schweissgerat-arc-270-st-e-hand-schweissgerat-270-a-mma-elektrodenschweissen-lift-tig-inverter-400-v-integrierter-uberhitzungsschutz-smart-kuhlung-intelligente-temperatursteuerung'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-arc-200-puls-pro-elektroden-schweissgerat-kompakter-mma-e-hand-lift-tig-inverter-mit-200-ampere-igbt-technologie-und-puls-funktion',
                 materials: ['stahl', 'edelstahl'],
                 thickness: '2 – 10+ mm',
                 consumablesShort: ['Stabelektrode', 'Schlackenhammer', 'Kein Gas nötig!'],
@@ -796,12 +795,11 @@
                 category: 'schweissen',
                 name: 'CTM-Kombigeräte (6-in-1)',
                 shortDesc: 'Die komplette Werkstatt in einem Gerät: WIG, MIG/MAG, Puls, MMA, FLUX & Plasma CUT.',
-                devices: ['CTM-416 Puls Pro', 'CTM-250 Puls Pro'],
+                devices: ['CTM-416 Puls Pro'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/Kombi-Schweissgeraet-CTM250',
-                    'https://www.stahlwerk-schweissgeraete.de/Kombi-Schweissgeraet-CTM250'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-kombi-schweissgerat-ctm-416-puls-pro-6-in-1-schutzgas-schweissgerat-inverter-mit-160-a-puls-funktion-synergischem-drahtvorschub-und-integriertem-40-a-plasmaschneider-cut-wig-mig-mag-puls-mma-flux'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/Kombi-Schweissgeraet-CTM250',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-kombi-schweissgerat-ctm-416-puls-pro-6-in-1-schutzgas-schweissgerat-inverter-mit-160-a-puls-funktion-synergischem-drahtvorschub-und-integriertem-40-a-plasmaschneider-cut-wig-mig-mag-puls-mma-flux',
                 materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
                 thickness: '0,5 – 12 mm (CUT bis ca. 14 mm)',
                 consumablesShort: ['Gas (je Verfahren)', 'Druckluft (für CUT)', 'Div. Brenner'],
@@ -815,13 +813,12 @@
                 category: 'schneiden',
                 name: 'Plasmaschneiden (CUT)',
                 shortDesc: 'Blitzschnelles Trennen aller leitfähigen Metalle mit Strom & Druckluft.',
-                devices: ['CUT 50 P Digital', 'AC/DC WIG 200 CUT ST'],
+                devices: ['CUT 50 P Digital'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/plasmaschneider-cut-50-p',
-                    'https://www.stahlwerk-schweissgeraete.de/Plasmaschneider-CUT'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-plasmaschneider-cut-50-p-45-a-inverter-plasmaschneider-hf-pilotzundung-digitalanzeige-schneidleistung-bis-15-mm-smart-kuhlung'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/plasmaschneider-cut-50-p',
-                categoryUrl: 'https://www.stahlwerk-schweissgeraete.de/Plasmaschneider-CUT',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-plasmaschneider-cut-50-p-45-a-inverter-plasmaschneider-hf-pilotzundung-digitalanzeige-schneidleistung-bis-15-mm-smart-kuhlung',
+                categoryUrl: 'https://stahlwerk-schweiz.ch/collections/plasmaschneider',
                 materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
                 thickness: '1 – 14 mm (Trennschnitt bis ca. 18 mm)',
                 consumablesShort: ['Druckluft (Kompressor)', 'CUT-Düse & Elektrode'],
@@ -835,11 +832,13 @@
                 category: 'schneiden',
                 name: 'Faserlaser (Schweißen/Schneiden/Reinigen)',
                 shortDesc: 'Die High-End-Lösung für Werkstatt & Industrie: blitzschnell, präzise & minimaler Verzug.',
-                devices: ['STAHLWERK Laser-Serie'],
+                devices: ['WCD 1500 Laser Pro', 'WCD 2000 Laser Pro'],
                 deviceLinks: [
-                    'https://www.stahlwerk-schweissgeraete.de/Laserschweissgeraet'
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-laser-schweissgerat-wcd-1500-laser-pro-mit-1500-w-3-in-1-laser-schweissanlage-zum-schweissen-schneiden-und-reinigen-handgefuhrtes-schweisssystem-mit-cw-faserlaser-laserklasse-4-230-v',
+                    'https://stahlwerk-schweiz.ch/products/stahlwerk-laser-schweissgerat-wcd-2000-laser-pro-mit-2000-w-3-in-1-laser-schweissanlage-zum-schweissen-schneiden-und-reinigen-handgefuhrtes-schweisssystem-mit-cw-faserlaser-laserklasse-4-230-v'
                 ],
-                productUrl: 'https://www.stahlwerk-schweissgeraete.de/Laserschweissgeraet',
+                productUrl: 'https://stahlwerk-schweiz.ch/products/stahlwerk-laser-schweissgerat-wcd-1500-laser-pro-mit-1500-w-3-in-1-laser-schweissanlage-zum-schweissen-schneiden-und-reinigen-handgefuhrtes-schweisssystem-mit-cw-faserlaser-laserklasse-4-230-v',
+                categoryUrl: 'https://stahlwerk-schweiz.ch/collections/laser-schweissgerate',
                 materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
                 thickness: '0,5 – 6+ mm',
                 consumablesShort: ['Argon / Stickstoff', 'Schutzgläser', 'Laser-Düsen'],
@@ -910,9 +909,12 @@
                     return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${info.cls}">${info.label}</span>`;
                 }).join('');
 
-                const devicesHtml = p.devices.slice(0, 2).map((d, index) =>
-                    `<a href="${p.deviceLinks[index] || p.productUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[11px] text-slate-300 bg-steel-950 hover:text-sw-400 hover:border-sw-500/60 border border-slate-800 px-2 py-0.5 rounded transition">${d} ↗</a>`
-                ).join('');
+                const devicesHtml = p.devices.slice(0, 2).map((d, index) => {
+                    const url = p.deviceLinks?.[index] || p.productUrl;
+                    return url
+                        ? `<a href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[11px] text-slate-300 bg-steel-950 hover:text-sw-400 hover:border-sw-500/60 border border-slate-800 px-2 py-0.5 rounded transition">${d} ↗</a>`
+                        : `<span class="text-[11px] text-slate-300 bg-steel-950 border border-slate-800 px-2 py-0.5 rounded">${d}</span>`;
+                }).join('');
 
                 return `
                 <article onclick="openModal('${p.id}')" class="group bg-steel-900 border border-slate-800 hover:border-sw-500/70 rounded-2xl p-5 shadow-lg hover:shadow-sw-500/10 transition-all duration-200 cursor-pointer flex flex-col justify-between">
@@ -947,9 +949,9 @@
                                 Details &amp; Zubehör
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                             </span>
-                            <a href="${p.productUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[11px] font-bold bg-steel-950 hover:bg-sw-500 text-slate-200 hover:text-white border border-slate-700 hover:border-sw-500 px-2.5 py-1.5 rounded-lg transition inline-flex items-center gap-1">
+                            ${p.productUrl ? `<a href="${p.productUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[11px] font-bold bg-steel-950 hover:bg-sw-500 text-slate-200 hover:text-white border border-slate-700 hover:border-sw-500 px-2.5 py-1.5 rounded-lg transition inline-flex items-center gap-1">
                                 Zum Gerät bei STAHLWERK ↗
-                            </a>
+                            </a>` : ''}
                         </div>
                     </div>
                 </article>`;
@@ -1002,15 +1004,22 @@
                 svgContainer.innerHTML = processSvgs[p.id] || '';
             }
 
-            let linksHtml = `<a href="${p.productUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sw-500 hover:bg-sw-600 text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5 shadow-lg shadow-sw-500/20">Zum Gerät bei STAHLWERK ↗</a>`;
+            let linksHtml = p.productUrl
+                ? `<a href="${p.productUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sw-500 hover:bg-sw-600 text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5 shadow-lg shadow-sw-500/20">Zum Gerät bei STAHLWERK ↗</a>`
+                : '';
             if (p.categoryUrl) {
                 linksHtml += `<a href="${p.categoryUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-steel-850 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1">Alle Geräte der Kategorie ↗</a>`;
             }
             document.getElementById('modal-links').innerHTML = linksHtml;
 
-            document.getElementById('modal-devices').innerHTML = p.devices.map((d, index) =>
-                `<a href="${p.deviceLinks[index] || p.productUrl}" target="_blank" rel="noopener" class="text-xs font-bold bg-steel-950 hover:bg-sw-500/15 hover:text-sw-400 text-white border border-slate-700 hover:border-sw-500/60 px-3 py-1 rounded-lg transition">${d} ↗</a>`
-            ).join('');
+            const modalDevices = document.getElementById('modal-devices');
+            modalDevices.parentElement.classList.toggle('hidden', p.devices.length === 0);
+            modalDevices.innerHTML = p.devices.map((d, index) => {
+                const url = p.deviceLinks?.[index] || p.productUrl;
+                return url
+                    ? `<a href="${url}" target="_blank" rel="noopener" class="text-xs font-bold bg-steel-950 hover:bg-sw-500/15 hover:text-sw-400 text-white border border-slate-700 hover:border-sw-500/60 px-3 py-1 rounded-lg transition">${d} ↗</a>`
+                    : `<span class="text-xs font-bold bg-steel-950 text-white border border-slate-700 px-3 py-1 rounded-lg">${d}</span>`;
+            }).join('');
 
             document.getElementById('modal-materials').innerHTML = p.materials.map(m => {
                 const info = matBadgesMap[m];
