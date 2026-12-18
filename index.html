@@ -1,1146 +1,1202 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STAHLWERK Guide – Schweiß- & Schneidverfahren</title>
-  <style>
-    :root {
-      --bg: #0f1318;
-      --surface: #171c24;
-      --surface-2: #1f2631;
-      --border: #2c3646;
-      --text: #e9eef5;
-      --muted: #98a6b8;
-      --accent: #f97316;
-      --accent-2: #fb923c;
-      --blue: #38bdf8;
-      --green: #34d399;
-      --red: #f87171;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-
-    header {
-      background: linear-gradient(135deg, #12171f 0%, #1c2430 60%, #2a1a12 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 28px 20px 0;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-    }
-
-    .brand-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .logo-badge {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(1.4rem, 2.8vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 680px;
-    }
-
-    nav.tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      border-bottom: none;
-      color: var(--muted);
-      padding: 12px 20px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 10px 10px 0 0;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .tab-btn.active {
-      background: var(--bg);
-      color: var(--accent-2);
-      border-color: var(--border);
-    }
-
-    main {
-      padding: 28px 20px 60px;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Filters */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius);
-      margin-bottom: 24px;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .filter-label {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-right: 4px;
-      font-weight: 600;
-    }
-
-    .chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip:hover { border-color: var(--accent); }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .card-top {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .icon-box {
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-      background: #10151c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-    }
-
-    .icon-box svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .badge-weld { background: rgba(249, 115, 22, 0.16); color: var(--accent-2); }
-    .badge-cut { background: rgba(56, 189, 248, 0.16); color: var(--blue); }
-    .badge-combo { background: rgba(52, 211, 153, 0.16); color: var(--green); }
-
-    .card h3 {
-      font-size: 1.15rem;
-      line-height: 1.25;
-    }
-
-    .card-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      flex-grow: 1;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .mat-tag {
-      font-size: 0.78rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #d0dae8;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
-
-    .detail-link {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .shop-link {
-      color: var(--accent-2);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .shop-link:hover { text-decoration: underline; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 12, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 780px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 26px;
-      position: relative;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .modal-close:hover { border-color: var(--accent); color: var(--accent-2); }
-
-    .modal-header {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 18px;
-      padding-right: 40px;
-    }
-
-    .modal-icon {
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
-      background: #10151c;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px;
-    }
-    .modal-icon svg { width: 100%; height: 100%; }
-
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin: 18px 0;
-    }
-
-    .info-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .info-box h4 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-2);
-      margin-bottom: 8px;
-    }
-
-    .info-box ul {
-      padding-left: 18px;
-      color: #d6dfeb;
-      font-size: 0.92rem;
-    }
-    .info-box li { margin-bottom: 4px; }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.93rem;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--accent-2); }
-
-    /* Calculator */
-    .calc-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 820px) {
-      .calc-layout { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .panel h2 {
-      font-size: 1.2rem;
-      margin-bottom: 14px;
-    }
-
-    .form-group { margin-bottom: 16px; }
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    select, input[type="range"] {
-      width: 100%;
-    }
-
-    select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-
-    .quick-btns {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .stat-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--accent-2); margin-top: 4px; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.9rem;
-    }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: var(--surface-2);
-    }
-
-    /* Guide Cards */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
-    .color-dot {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
-    .note-banner {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #ccebff;
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-top: 18px;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      padding: 20px;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAHLWERK Guide: Schweiß- &amp; Schneidverfahren einfach erklärt</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        steel: {
+                            800: '#1f2937',
+                            850: '#171c24',
+                            900: '#11151c',
+                            950: '#0a0d12',
+                        },
+                        sw: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Range Slider Styling für den Parameter-Rechner */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f97316;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.5);
+            cursor: pointer;
+            margin-top: -8px;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #2d3748;
+            border-radius: 999px;
+        }
+        input[type=range]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f97316;
+            border: 3px solid #ffffff;
+            cursor: pointer;
+        }
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #2d3748;
+            border-radius: 999px;
+        }
+        /* Modal Animation */
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalIn 0.2s ease-out forwards;
+        }
+        /* Tab Active Line */
+        .tab-btn.active {
+            background-color: #f97316;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="container">
-      <div class="brand-row">
-        <div>
-          <div class="brand-title">
-            <span class="logo-badge">STAHLWERK</span>
-            <h1>Verfahren &amp; Geräte Guide</h1>
-          </div>
-          <p class="subtitle">
-            Übersichtliche Erklärung aller Schweiß- und Schneidverfahren im STAHLWERK-Sortiment – inklusive
-            Materialien, Zusatzstoffen, leicht verständlichen Grafiken und Stromstärke-Rechner für Einsteiger.
-          </p>
-        </div>
-      </div>
+<body class="bg-steel-950 text-slate-200 antialiased selection:bg-sw-500/30 selection:text-white min-h-screen flex flex-col">
 
-      <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="verfahren">Alle Verfahren (9)</button>
-        <button class="tab-btn" data-tab="rechner">Parameter-Rechner</button>
-        <button class="tab-btn" data-tab="guide">Zündarten, Gas &amp; Elektroden</button>
-      </nav>
+    <!-- ======================== HEADER ======================== -->
+    <header class="bg-steel-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sw-500 to-amber-500 flex items-center justify-center shadow-lg shadow-sw-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight text-white leading-none block">STAHLWERK<span class="text-sw-500">GUIDE</span></span>
+                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-widest hidden sm:block">Schweißgeräte &amp; Schneidgeräte einfach erklärt</span>
+                </div>
+            </div>
+
+            <!-- Haupt-Tab-Navigation im Header -->
+            <nav class="flex items-center gap-1 bg-steel-950 p-1 rounded-xl border border-slate-800 overflow-x-auto" aria-label="Hauptbereiche">
+                <button type="button" data-tab="verfahren" class="tab-btn active px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">
+                    Verfahren
+                </button>
+                <button type="button" data-tab="rechner" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">
+                    Parameter-Rechner
+                </button>
+                <button type="button" data-tab="guide" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">
+                    Zündarten &amp; Gas
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================== HERO BANNER ======================== -->
+    <section class="bg-gradient-to-b from-steel-900 to-steel-950 border-b border-slate-800/80 py-8 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sw-500/10 border border-sw-500/30 text-sw-400 text-xs font-semibold mb-3">
+                    <span class="w-2 h-2 rounded-full bg-sw-500 animate-pulse"></span>
+                    Exklusiv abgestimmt auf das STAHLWERK-Sortiment
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    Welches STAHLWERK-Verfahren passt zu deinem Projekt?
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
+                    Von <strong class="text-slate-200">WIG AC/DC</strong> über <strong class="text-slate-200">Lift-TIG</strong> und gasloses <strong class="text-slate-200">FLUX</strong> bis hin zu <strong class="text-slate-200">CTM 6-in-1 Kombigeräten</strong>, <strong class="text-slate-200">Plasma (CUT)</strong> und <strong class="text-slate-200">Faserlaser</strong> – übersichtlich und für Einsteiger erklärt.
+                </p>
+            </div>
+            <!-- Schnell-Kennzahlen -->
+            <div class="grid grid-cols-3 gap-3 shrink-0">
+                <div class="bg-steel-850 border border-slate-800 rounded-xl px-4 py-3 text-center">
+                    <div class="text-xl sm:text-2xl font-extrabold text-sw-400">9</div>
+                    <div class="text-[11px] text-slate-400 font-medium">Verfahren</div>
+                </div>
+                <div class="bg-steel-850 border border-slate-800 rounded-xl px-4 py-3 text-center">
+                    <div class="text-xl sm:text-2xl font-extrabold text-white">4</div>
+                    <div class="text-[11px] text-slate-400 font-medium">Materialgruppen</div>
+                </div>
+                <div class="bg-steel-850 border border-slate-800 rounded-xl px-4 py-3 text-center">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">1–10</div>
+                    <div class="text-[11px] text-slate-400 font-medium">mm Rechner</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== MAIN CONTENT ======================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+        <!-- ==================== TAB 1: VERFAHRENS-ÜBERSICHT ==================== -->
+        <section id="tab-verfahren" class="tab-panel block">
+            <!-- Filter-Leiste -->
+            <div class="bg-steel-900 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-lg">
+                <!-- Kategorie Filter -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 w-full sm:w-auto">Kategorie:</span>
+                    <button type="button" data-cat="alle" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-sw-500 text-white shadow-sm">
+                        Alle (9)
+                    </button>
+                    <button type="button" data-cat="schweissen" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-sw-500/60">
+                        🔥 Schweißen
+                    </button>
+                    <button type="button" data-cat="schneiden" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-sky-500/60">
+                        ✂️ Schneiden / Reinigen
+                    </button>
+                </div>
+
+                <!-- Material Filter -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 w-full sm:w-auto">Material:</span>
+                    <button type="button" data-mat="alle" class="mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-200 text-steel-950 border border-slate-200">
+                        Alle
+                    </button>
+                    <button type="button" data-mat="stahl" class="mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-slate-500">
+                        Stahl
+                    </button>
+                    <button type="button" data-mat="edelstahl" class="mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-emerald-500/70">
+                        Chromstahl / Edelstahl
+                    </button>
+                    <button type="button" data-mat="alu" class="mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-sky-500/70">
+                        Aluminium
+                    </button>
+                    <button type="button" data-mat="kupfer" class="mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-amber-500/70">
+                        Kupfer / Messing
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ergebnis-Zähler -->
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h2 class="text-lg font-bold text-white">STAHLWERK Verfahren &amp; Geräteklassen</h2>
+                <span id="results-count" class="text-xs sm:text-sm font-medium text-slate-400">9 Verfahren angezeigt</span>
+            </div>
+
+            <!-- Karten-Grid -->
+            <div id="process-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Wird via JS befüllt -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: PARAMETER-RECHNER ==================== -->
+        <section id="tab-rechner" class="tab-panel hidden">
+            <div class="bg-steel-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                <!-- Header -->
+                <div class="p-6 sm:p-8 border-b border-slate-800 bg-gradient-to-r from-steel-900 via-steel-850 to-steel-900 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sw-500/15 text-sw-400 text-xs font-semibold uppercase tracking-wider mb-2.5">
+                            Interaktiver Einstellungs-Rechner
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Stromstärke &amp; Materialdicke</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">
+                            Richtwerte für <strong class="text-slate-200">WIG</strong>, <strong class="text-slate-200">MIG/MAG</strong> und <strong class="text-slate-200">E-Hand (MMA)</strong> – wähle dein Material und die Blechdicke von 1 bis 10 mm.
+                        </p>
+                    </div>
+                    <div class="text-xs text-slate-300 bg-steel-950 border border-slate-800 rounded-xl px-4 py-2.5 shrink-0">
+                        <span class="text-sw-400 font-bold">Schnellwahl:</span> Buttons für <strong class="text-white">4 mm, 5 mm &amp; 6 mm</strong>
+                    </div>
+                </div>
+
+                <!-- Rechner Body -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Eingaben -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- 1. Verfahren -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">1. Verfahren wählen</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" data-calc-proc="wig" class="calc-proc-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer border-sw-500 bg-sw-500/15 text-sw-400">
+                                    WIG / TIG
+                                </button>
+                                <button type="button" data-calc-proc="migmag" class="calc-proc-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer border-slate-700 bg-steel-850 text-slate-300 hover:border-slate-500">
+                                    MIG / MAG
+                                </button>
+                                <button type="button" data-calc-proc="mma" class="calc-proc-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer border-slate-700 bg-steel-850 text-slate-300 hover:border-slate-500">
+                                    E-Hand (MMA)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Material -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">2. Material wählen</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" data-calc-mat="stahl" class="calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-slate-700 bg-steel-850 text-slate-300 hover:border-slate-500">
+                                    Stahl
+                                </button>
+                                <button type="button" data-calc-mat="edelstahl" class="calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-emerald-500 bg-emerald-500/15 text-emerald-300">
+                                    Chromstahl
+                                </button>
+                                <button type="button" data-calc-mat="alu" class="calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-slate-700 bg-steel-850 text-slate-300 hover:border-slate-500">
+                                    Aluminium
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Materialdicke -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="thickness-slider" class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Materialdicke (1 – 10 mm)</label>
+                                <span id="thickness-display" class="text-2xl font-extrabold text-sw-400 tabular-nums">5 mm</span>
+                            </div>
+                            <input id="thickness-slider" type="range" min="1" max="10" step="1" value="5" class="w-full my-2">
+                            <div class="flex justify-between text-[11px] text-slate-500 font-medium mb-3">
+                                <span>1 mm</span>
+                                <span>4 mm</span>
+                                <span>6 mm</span>
+                                <span>8 mm</span>
+                                <span>10 mm</span>
+                            </div>
+                            <!-- Schnellwahl Buttons -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <span class="text-xs text-slate-400 mr-1">Schnellwahl:</span>
+                                <button type="button" data-quick-mm="2" class="quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-steel-850 text-slate-300 border border-slate-700 hover:border-sw-500 transition cursor-pointer">2 mm</button>
+                                <button type="button" data-quick-mm="4" class="quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-steel-850 text-slate-300 border border-slate-700 hover:border-sw-500 transition cursor-pointer">4 mm</button>
+                                <button type="button" data-quick-mm="5" class="quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sw-500/20 text-sw-400 border border-sw-500 transition cursor-pointer">5 mm</button>
+                                <button type="button" data-quick-mm="6" class="quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-steel-850 text-slate-300 border border-slate-700 hover:border-sw-500 transition cursor-pointer">6 mm</button>
+                                <button type="button" data-quick-mm="8" class="quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-steel-850 text-slate-300 border border-slate-700 hover:border-sw-500 transition cursor-pointer">8 mm</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ergebnisse -->
+                    <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+                        <div class="bg-steel-850 border border-slate-700/80 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Empfohlene Stromstärke</span>
+                                <div id="calc-amps" class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight tabular-nums">
+                                    140 – 175 <span class="text-2xl text-sw-400">A</span>
+                                </div>
+                                <p id="calc-formula" class="text-xs text-slate-400 mt-1.5">Faustformel: ca. 28–35 A pro mm Materialdicke</p>
+                            </div>
+                            <div class="bg-steel-950 border border-slate-800 rounded-xl px-4 py-3 text-center sm:text-right shrink-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Stromart / Modus</span>
+                                <span id="calc-polarity" class="text-base sm:text-lg font-bold text-sw-400">DC− (Gleichstrom)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-steel-850/70 border border-slate-800 rounded-2xl p-4">
+                                <span id="calc-elec-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Wolframelektrode</span>
+                                <div id="calc-electrode" class="text-lg font-bold text-white">Ø 2,4 mm</div>
+                                <span id="calc-electrode-note" class="text-xs text-slate-400 mt-0.5 block">Farbe: Gold / Lila</span>
+                            </div>
+                            <div class="bg-steel-850/70 border border-slate-800 rounded-2xl p-4">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Schutzgas &amp; Durchfluss</span>
+                                <div id="calc-gas" class="text-lg font-bold text-sky-400">Argon 4.6 (100%)</div>
+                                <span id="calc-gas-flow" class="text-xs text-slate-400 mt-0.5 block">ca. 7 – 10 L/min</span>
+                            </div>
+                            <div class="bg-steel-850/70 border border-slate-800 rounded-2xl p-4">
+                                <span id="calc-filler-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Zusatzwerkstoff</span>
+                                <div id="calc-filler" class="text-lg font-bold text-white">Ø 2,0 – 2,4 mm</div>
+                                <span id="calc-filler-note" class="text-xs text-slate-400 mt-0.5 block">WIG-Schweißstab</span>
+                            </div>
+                        </div>
+
+                        <!-- Praxis-Tipp -->
+                        <div class="bg-sw-500/10 border border-sw-500/30 rounded-xl px-4 py-3.5 text-xs sm:text-sm text-orange-200 flex items-start gap-3">
+                            <svg class="w-5 h-5 text-sw-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span id="calc-tip">Praxis-Tipp wird geladen...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schnellreferenz-Tabelle: WIG 4, 5, 6 mm -->
+                <div class="border-t border-slate-800 bg-steel-950/70 p-6 sm:p-8">
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-1">Schnellreferenz-Tabelle: WIG-Schweißen (4 mm, 5 mm &amp; 6 mm)</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-4">Direkter Vergleich für die häufigsten Materialstärken bei STAHLWERK WIG-Geräten.</p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[620px]">
+                            <thead>
+                                <tr class="bg-steel-850 text-slate-300 uppercase text-[11px] tracking-wider">
+                                    <th class="py-3 px-4 font-bold">Material</th>
+                                    <th class="py-3 px-4 font-bold">Stromart &amp; Gas</th>
+                                    <th class="py-3 px-4 font-bold text-sw-400">4 mm</th>
+                                    <th class="py-3 px-4 font-bold text-sw-400">5 mm</th>
+                                    <th class="py-3 px-4 font-bold text-sw-400">6 mm</th>
+                                    <th class="py-3 px-4 font-bold">Wolfram-Ø</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-200">
+                                <tr class="hover:bg-steel-850/60 transition">
+                                    <td class="py-3.5 px-4 font-bold text-white">Stahl (Baustahl)</td>
+                                    <td class="py-3.5 px-4 text-slate-300">DC− | Argon 4.6</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">120 – 150 A</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">150 – 185 A</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">180 – 220 A</td>
+                                    <td class="py-3.5 px-4 text-slate-300">2,4 mm (Gold / Lila)</td>
+                                </tr>
+                                <tr class="hover:bg-steel-850/60 transition">
+                                    <td class="py-3.5 px-4 font-bold text-emerald-400">Chromstahl / Edelstahl</td>
+                                    <td class="py-3.5 px-4 text-slate-300">DC− | Argon 4.6</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">110 – 140 A</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">140 – 175 A</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">165 – 205 A</td>
+                                    <td class="py-3.5 px-4 text-slate-300">2,4 mm (Gold / Lila)</td>
+                                </tr>
+                                <tr class="hover:bg-steel-850/60 transition">
+                                    <td class="py-3.5 px-4 font-bold text-sky-400">Aluminium</td>
+                                    <td class="py-3.5 px-4 text-slate-300">AC | Argon 4.6</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">160 – 200 A</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">200 – 250 A*</td>
+                                    <td class="py-3.5 px-4 font-semibold tabular-nums">240 – 290 A*</td>
+                                    <td class="py-3.5 px-4 text-slate-300">2,4 – 3,2 mm (Grün / Lila)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2.5">* Hinweis: Bei 5–6 mm Aluminium stoßen 200-A-Geräte an ihre Grenze – hier hilft kurzes Vorwärmen des Alus auf ca. 100–150 °C oder eine leichte V-Naht.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: ZÜNDARTEN & GAS-GUIDE ==================== -->
+        <section id="tab-guide" class="tab-panel hidden">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Zündarten &amp; Gas-Guide</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-1">Die wichtigsten Fachbegriffe bei STAHLWERK-Geräten – einfach und verständlich erklärt.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 1. HF-Zündung vs. Lift-TIG -->
+                <div class="bg-steel-900 border border-slate-800 rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sw-500/15 text-sw-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">HF-Zündung vs. Lift-TIG (Kontaktzündung)</h3>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <h4 class="font-bold text-sw-400 mb-1">HF-Zündung (Hochfrequenz) – z.B. WIG 200 ST / Puls Pro</h4>
+                            <p>Der Lichtbogen zündet <strong>berührungslos</strong> auf Knopfdruck mit einem kurzen Hochspannungsimpuls. Die Wolframelektrode bleibt spitz und sauber – der Standard für komfortables WIG-Schweißen.</p>
+                        </div>
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <h4 class="font-bold text-amber-400 mb-1">Lift-TIG (Kontaktzündung) – z.B. ARC 200 / Mini FLUX 120</h4>
+                            <p>Die Elektrode berührt kurz das Metall und wird leicht angehoben – schon brennt der Lichtbogen. <strong>Vorteil:</strong> Keine Hochfrequenz-Störungen (ideal in der Nähe empfindlicher Elektronik/Steuergeräte).</p>
+                            <p class="text-xs text-slate-400 mt-2"><strong class="text-white">Wichtig:</strong> Für Lift-TIG braucht man einen speziellen <strong class="text-sw-400">WP-17V Brenner mit eigenem Gasventil</strong> direkt am Griff, da einfache MMA-/FLUX-Geräte kein internes Magnetventil für Argon haben!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. AC vs. DC -->
+                <div class="bg-steel-900 border border-slate-800 rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-xs">AC/DC</div>
+                        <h3 class="text-lg font-bold text-white">AC vs. DC – Warum braucht Alu Wechselstrom?</h3>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <h4 class="font-bold text-emerald-400 mb-1">DC (Gleichstrom) – Stahl, Edelstahl, Kupfer</h4>
+                            <p>Der Strom fließt immer in eine Richtung. Das sorgt für einen extrem ruhigen, präzisen Lichtbogen und tiefen Einbrand. Für <strong>Aluminium ist DC nicht geeignet</strong>.</p>
+                        </div>
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <h4 class="font-bold text-sky-400 mb-1">AC (Wechselstrom) – Speziell für Aluminium</h4>
+                            <p>Aluminium bildet an der Luft sofort eine unsichtbare, extrem harte <strong>Oxidschicht</strong> (schmilzt erst bei über 2.000 °C, Alu selbst schon bei ca. 660 °C). Wechselstrom wechselt ständig die Polarität und „bricht“ diese Schicht wie ein kleiner Besen auf, damit das Alu sauber verschmelzen kann.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Schutzgas-Übersicht -->
+                <div class="bg-steel-900 border border-slate-800 rounded-2xl p-6 shadow-lg lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold text-sm">Ar</div>
+                        <h3 class="text-lg font-bold text-white">Schutzgas-Übersicht: Welche Flasche für welches Verfahren?</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <span class="inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[11px] mb-2">100% Argon 4.6</span>
+                            <h4 class="font-bold text-white mb-1">Das Edelgas</h4>
+                            <p class="text-slate-400 leading-snug">Pflicht für <strong class="text-slate-200">WIG AC/DC, WIG DC, Lift-TIG</strong> sowie <strong class="text-slate-200">MIG (Aluminium)</strong> und MIG-Löten (CuSi3).</p>
+                        </div>
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <span class="inline-block px-2 py-0.5 rounded bg-sw-500/20 text-sw-400 font-bold text-[11px] mb-2">Mischgas 82/18 (C18)</span>
+                            <h4 class="font-bold text-white mb-1">Argon + 18% CO₂</h4>
+                            <p class="text-slate-400 leading-snug">Der Standard für <strong class="text-slate-200">MAG-Schweißen</strong> von normalem Baustahl. Sorgt für tiefen Einbrand &amp; stabile Nähte.</p>
+                        </div>
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[11px] mb-2">Mischgas 98/2 (M12)</span>
+                            <h4 class="font-bold text-white mb-1">Argon + 2% CO₂</h4>
+                            <p class="text-slate-400 leading-snug">Speziell für <strong class="text-slate-200">MAG bei Chromstahl/Edelstahl</strong>. Weniger CO₂ verhindert, dass der Edelstahl seine Rostfreiheit verliert.</p>
+                        </div>
+                        <div class="bg-steel-850 border border-slate-800 rounded-xl p-4">
+                            <span class="inline-block px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-bold text-[11px] mb-2">Gar kein Gas nötig!</span>
+                            <h4 class="font-bold text-white mb-1">FLUX, MMA &amp; CUT</h4>
+                            <p class="text-slate-400 leading-snug"><strong class="text-slate-200">FLUX</strong> (Fülldraht) &amp; <strong class="text-slate-200">MMA</strong> (Elektrode) schützen sich selbst. <strong class="text-slate-200">Plasma (CUT)</strong> nutzt normale Druckluft vom Kompressor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Puls-Funktion & Einschaltdauer (ED) -->
+                <div class="bg-steel-900 border border-slate-800 rounded-2xl p-6 shadow-lg lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1.5 flex items-center gap-2">
+                            <span class="text-sw-400">〰️</span> Was bringt die Puls-Funktion?
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Bei Geräten mit „Puls Pro“ wechselt der Strom blitzschnell zwischen hoher Power (Schmelzen) und niedrigem Strom (kurzes Abkühlen). So kannst du <strong class="text-slate-200">dünne Bleche schweißen, ohne Löcher reinzubrennen</strong>, und reduzierst Verzug sowie Anlauffarben bei Edelstahl deutlich.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1.5 flex items-center gap-2">
+                            <span class="text-amber-400">⏱️</span> Was bedeutet Einschaltdauer (ED)?
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Die ED gibt an, wie viele Minuten von 10 Minuten du bei einer bestimmten Stromstärke am Stück schweißen kannst, bevor das Gerät kurz abkühlen muss. <strong class="text-slate-200">Beispiel: 60% ED bei 200 A</strong> heißt: 6 Minuten schweißen, 4 Minuten Pause (bei weniger Ampere steigt die ED oft auf 100%).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="bg-steel-900 border-t border-slate-800 py-6 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p><strong class="text-slate-300">STAHLWERK Guide</strong> – Interaktiver Überblick für Schweiß- &amp; Schneidgeräte.</p>
+            <p>Alle Ampere- und Gaswerte sind praxisnahe Einsteiger-Richtwerte.</p>
+        </div>
+    </footer>
+
+    <!-- ======================== DETAIL MODAL ======================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="bg-steel-900 border border-slate-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden modal-animate">
+            <!-- Header -->
+            <div class="p-5 sm:p-6 bg-steel-950 border-b border-slate-800 flex items-start justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div id="modal-svg-container" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-steel-900 border border-slate-700/80 p-2 flex items-center justify-center shadow-inner hidden sm:flex"></div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span id="modal-cat-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
+                        </div>
+                        <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white leading-tight"></h3>
+                        <p id="modal-subtitle" class="text-sm text-slate-400 mt-1"></p>
+                    </div>
+                </div>
+                <button id="close-modal-btn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer shrink-0" aria-label="Schließen">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <!-- Scrollable Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-300">
+                <!-- Typische STAHLWERK Geräte -->
+                <div class="bg-sw-500/10 border border-sw-500/30 rounded-xl p-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sw-400 block mb-1.5">Typische STAHLWERK-Geräte</span>
+                    <div id="modal-devices" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Materialien & Dicke -->
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-steel-850 border border-slate-800 rounded-xl p-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">Geeignete Materialien</span>
+                        <div id="modal-materials" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Typische Materialdicke</span>
+                        <span id="modal-thickness" class="font-bold text-white text-base"></span>
+                    </div>
+                </div>
+
+                <!-- Wie funktioniert es -->
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1.5">💡 Wie funktioniert es?</h4>
+                    <p id="modal-how" class="leading-relaxed text-slate-300"></p>
+                </div>
+
+                <!-- Zubehör & Verbrauchsmaterial -->
+                <div>
+                    <h4 class="font-bold text-white text-base mb-2">🧰 Benötigtes Zubehör &amp; Verbrauchsmaterial</h4>
+                    <div id="modal-consumables" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Stärken & Grenzen -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-4">
+                        <h4 class="font-bold text-emerald-400 text-sm mb-2">Stärken / Vorteile</h4>
+                        <ul id="modal-pros" class="space-y-1.5 text-xs sm:text-sm text-emerald-200 list-disc list-inside"></ul>
+                    </div>
+                    <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl p-4">
+                        <h4 class="font-bold text-rose-400 text-sm mb-2">Grenzen / Nachteile</h4>
+                        <ul id="modal-cons" class="space-y-1.5 text-xs sm:text-sm text-rose-200 list-disc list-inside"></ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="px-5 py-3.5 bg-steel-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div id="modal-links" class="flex flex-wrap items-center gap-2"></div>
+                <button id="close-modal-footer-btn" type="button" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold transition cursor-pointer ml-auto">
+                    Schließen
+                </button>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- TAB 1: VERFAHREN -->
-    <section id="tab-verfahren" class="tab-panel active">
-      <div class="filter-bar">
-        <div class="filter-group" id="type-filters">
-          <span class="filter-label">Kategorie:</span>
-          <button class="chip active" data-type="all">Alle</button>
-          <button class="chip" data-type="weld">Schweißen</button>
-          <button class="chip" data-type="cut">Schneiden</button>
-          <button class="chip" data-type="combo">Kombigeräte</button>
-        </div>
-        <div class="filter-group" id="mat-filters">
-          <span class="filter-label">Material:</span>
-          <button class="chip active" data-mat="all">Alle</button>
-          <button class="chip" data-mat="Stahl">Stahl</button>
-          <button class="chip" data-mat="Chromstahl">Chromstahl / Edelstahl</button>
-          <button class="chip" data-mat="Aluminium">Aluminium</button>
-          <button class="chip" data-mat="Kupfer">Kupfer / Messing</button>
-        </div>
-      </div>
+    <!-- ======================== JAVASCRIPT ======================== -->
+    <script>
+        // 0. SCHEMATISCHE INLINE-SVG VERFAHRENS-ICONS (Industrial-Tech-Stil)
+        const processSvgs = {
+            'wig-acdc': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="60" width="64" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M22 60 Q40 46 58 60" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M32 10 L48 10 L45 34 L35 34 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="35" y="14" width="10" height="5" fill="#f97316"/>
+                <path d="M39 34 L41 34 L40 48 Z" fill="#e2e8f0"/>
+                <path d="M40 48 L36 56 L44 56 Z" fill="#fbbf24"/>
+                <circle cx="40" cy="56" r="4" fill="#f97316"/>
+                <line x1="12" y1="40" x2="36" y2="57" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="53" y="24" font-size="8" font-weight="800" fill="#38bdf8" font-family="Inter, sans-serif">AC/DC</text>
+            </svg>`,
+            'wig-dc': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="60" width="64" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M32 10 L48 10 L45 34 L35 34 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M39 34 L41 34 L40 46 Z" fill="#e2e8f0"/>
+                <path d="M40 46 L35 52 L42 52 L39 59" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="40" cy="60" rx="8" ry="3" fill="#f97316" fill-opacity="0.85"/>
+                <line x1="14" y1="42" x2="34" y2="57" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="54" y="24" font-size="9" font-weight="800" fill="#38bdf8" font-family="Inter, sans-serif">HF</text>
+                <text x="54" y="34" font-size="8" font-weight="700" fill="#94a3b8" font-family="Inter, sans-serif">DC</text>
+            </svg>`,
+            'lift-tig': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="60" width="64" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M26 12 L42 12 L39 36 L29 36 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M33 36 L35 36 L34 50 Z" fill="#e2e8f0"/>
+                <path d="M34 50 L31 59 L37 59 Z" fill="#fbbf24" fill-opacity="0.9"/>
+                <path d="M54 50 L54 26 M54 26 L48 32 M54 26 L60 32" stroke="#f97316" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="48" y="60" font-size="7.5" font-weight="800" fill="#fb923c" font-family="Inter, sans-serif">LIFT</text>
+            </svg>`,
+            'mig-mag': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="62" width="64" height="8" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="22" cy="24" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="22" cy="24" r="4" fill="#f97316"/>
+                <circle cx="42" cy="22" r="4.5" stroke="#fbbf24" stroke-width="1.8" fill="#1e293b"/>
+                <circle cx="42" cy="31" r="4.5" stroke="#fbbf24" stroke-width="1.8" fill="#1e293b"/>
+                <path d="M35 24 L54 24 L54 38" stroke="#f8fafc" stroke-width="2"/>
+                <path d="M47 38 L61 38 L58 50 L50 50 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+                <path d="M42 62 Q54 48 66 62" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <line x1="54" y1="50" x2="54" y2="60" stroke="#f97316" stroke-width="2.5"/>
+                <circle cx="54" cy="60" r="3.5" fill="#fbbf24"/>
+            </svg>`,
+            'flux': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="62" width="64" height="8" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="22" cy="24" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="22" cy="24" r="4" fill="#f97316"/>
+                <path d="M34 24 L52 24 L52 38" stroke="#f8fafc" stroke-width="2"/>
+                <path d="M45 38 L59 38 L56 50 L48 50 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+                <line x1="52" y1="50" x2="52" y2="60" stroke="#f97316" stroke-width="2.5"/>
+                <circle cx="52" cy="60" r="3.5" fill="#fbbf24"/>
+                <circle cx="26" cy="48" r="8" stroke="#ef4444" stroke-width="2"/>
+                <line x1="20" y1="42" x2="32" y2="54" stroke="#ef4444" stroke-width="2"/>
+                <text x="15" y="51" font-size="6.5" font-weight="800" fill="#94a3b8" font-family="Inter, sans-serif">GAS</text>
+            </svg>`,
+            'mma': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="60" width="64" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="12" y="14" width="14" height="9" rx="2" transform="rotate(-35 12 14)" fill="#f97316"/>
+                <line x1="24" y1="18" x2="48" y2="53" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="24" y1="18" x2="48" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+                <circle cx="50" cy="57" r="5" fill="#fbbf24"/>
+                <path d="M46 58 L54 58 L56 62 L44 62 Z" fill="#f97316"/>
+                <path d="M56 50 L62 46 M58 55 L65 55 M43 51 L38 48" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>`,
+            'ctm': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="16" width="60" height="48" rx="7" fill="#1e293b" stroke="#f97316" stroke-width="2.2"/>
+                <rect x="16" y="22" width="48" height="12" rx="3" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+                <text x="40" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#fb923c" font-family="Inter, sans-serif">CTM 6-in-1</text>
+                <rect x="16" y="39" width="22" height="10" rx="2" fill="#334155"/>
+                <text x="27" y="46.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#f8fafc" font-family="Inter, sans-serif">WIG</text>
+                <rect x="42" y="39" width="22" height="10" rx="2" fill="#334155"/>
+                <text x="53" y="46.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#f8fafc" font-family="Inter, sans-serif">MIG</text>
+                <rect x="16" y="51" width="22" height="9" rx="2" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="0.8"/>
+                <text x="27" y="57.8" text-anchor="middle" font-size="6.5" font-weight="700" fill="#38bdf8" font-family="Inter, sans-serif">CUT</text>
+                <rect x="42" y="51" width="22" height="9" rx="2" fill="#f97316" fill-opacity="0.25" stroke="#f97316" stroke-width="0.8"/>
+                <text x="53" y="57.8" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fb923c" font-family="Inter, sans-serif">MMA</text>
+            </svg>`,
+            'plasma': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="48" width="27" height="10" rx="1.5" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="45" y="48" width="27" height="10" rx="1.5" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M32 12 L48 12 L44 36 L36 36 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="37" y="36" width="6" height="4" fill="#f97316"/>
+                <line x1="40" y1="40" x2="40" y2="70" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <line x1="40" y1="40" x2="40" y2="70" stroke="#e0f2fe" stroke-width="1.5"/>
+                <path d="M26 22 L32 22 M54 22 L48 22" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M34 62 L28 69 M46 62 L52 69" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>`,
+            'laser': `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="60" width="64" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M26 10 L54 10 L48 32 L32 32 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="40" cy="21" r="4" fill="#ef4444"/>
+                <line x1="40" y1="32" x2="40" y2="60" stroke="#ef4444" stroke-width="3.2"/>
+                <line x1="40" y1="32" x2="40" y2="60" stroke="#fef08a" stroke-width="1.2"/>
+                <circle cx="40" cy="60" r="5" fill="#f97316" fill-opacity="0.8"/>
+                <path d="M32 54 L26 48 M48 54 L54 48" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>`
+        };
 
-      <div class="grid" id="cards-grid"></div>
-    </section>
+        // 1. EXAKTE STAHLWERK-VERFAHRENSDATENBANK (9 Verfahren + echte Produktlinks)
+        const processesData = [
+            {
+                id: 'wig-acdc',
+                category: 'schweissen',
+                name: 'WIG AC/DC (HF-Zündung)',
+                shortDesc: 'Der Alleskönner für optisch perfekte Nähte – inklusive Aluminium dank Wechselstrom (AC).',
+                devices: ['AC/DC WIG 200 Puls Pro', 'AC/DC WIG 200 ST'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/acdc-wig-200-st-kombi-schweissgeraet',
+                categoryUrl: 'https://www.stahlwerk-schweissgeraete.de/wig-ac-dc-puls-alu-schweissanlagen',
+                materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
+                thickness: '0,5 – 6 mm (bis 8 mm mit Vorwärmen)',
+                consumablesShort: ['Argon 4.6', 'Wolframelektrode', 'Schweißstab'],
+                how: 'Eine nicht abschmelzende Wolframelektrode erzeugt den Lichtbogen. Bei STAHLWERK zündet dieser berührungslos per Hochfrequenz (HF). Für Stahl/Edelstahl nutzt man DC (Gleichstrom), für Aluminium schaltet man auf AC (Wechselstrom) um, damit die harte Oxidschicht aufbricht.',
+                consumables: ['Reines Argon 4.6 (Schutzgas)', 'Wolframelektrode (Grün / Gold / Lila)', 'Schweißstab passend zum Material', 'WIG-Brenner (WP-17/26)'],
+                pros: ['Schweißt praktisch alle Metalle inkl. Aluminium', 'Extrem saubere, spritzerfreie Schweißnähte', 'Berührungslose HF-Zündung schont die Nadel', 'Ideal für sichtbare Nähte & dünne Bleche'],
+                cons: ['Langsamer als MIG/MAG', 'Windempfindlich (nur für Werkstatt/geschützte Orte)', 'Erfordert ruhige Hand & Übung']
+            },
+            {
+                id: 'wig-dc',
+                category: 'schweissen',
+                name: 'WIG DC (HF-Zündung)',
+                shortDesc: 'Präzises WIG-Schweißen für Stahl, Edelstahl und Kupfer – ohne Alu-Funktion.',
+                devices: ['DC WIG 200 ST', 'DC WIG 200 Puls Pro'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                materials: ['stahl', 'edelstahl', 'kupfer'],
+                thickness: '0,5 – 6 mm',
+                consumablesShort: ['Argon 4.6', 'Wolframelektrode', 'Schweißstab'],
+                how: 'Funktioniert genau wie WIG AC/DC mit komfortabler berührungsloser HF-Zündung, arbeitet aber ausschließlich mit Gleichstrom (DC). Wer kein Aluminium schweißen muss, bekommt hier extrem saubere Nähte zu einem günstigeren Gerätepreis.',
+                consumables: ['Reines Argon 4.6 (Schutzgas)', 'Wolframelektrode (Gold / Lila / Grau)', 'Schweißstab (Stahl / Edelstahl / Kupfer)'],
+                pros: ['Günstiger als AC/DC-Geräte', 'Perfekte Nähte bei Chromstahl/Edelstahl & Stahl', 'Sehr gute Kontrolle durch HF-Zündung & Puls'],
+                cons: ['NICHT für Aluminium geeignet', 'Windempfindlich durch Schutzgas']
+            },
+            {
+                id: 'lift-tig',
+                category: 'schweissen',
+                name: 'Lift-TIG (Kontaktzündung)',
+                shortDesc: 'WIG-Funktion für kompakte MMA-, FLUX- & MIG-Geräte per kurzem Anstreichen.',
+                devices: ['ARC 200 Synergic Pro', 'Mini FLUX 120 ST', 'MIG/MAG 160 M'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                materials: ['stahl', 'edelstahl'],
+                thickness: '0,8 – 5 mm',
+                consumablesShort: ['Argon 4.6', 'WP-17V Brenner', 'Wolframelektrode'],
+                how: 'Anstelle einer Hochfrequenz-Zündung (HF) berührt man mit der Wolframelektrode kurz das Werkstück und hebt sie leicht an – schon zündet der Lichtbogen. Da keine Hochfrequenz entsteht, stört es keine empfindliche Elektronik in der Nähe.',
+                consumables: ['Reines Argon 4.6 (Schutzgas)', 'Optionaler WP-17V Brenner mit eigenem Gasventil', 'Wolframelektrode (Gold / Lila)', 'Schweißstab'],
+                pros: ['Keine Hochfrequenz (ideal bei Fahrzeug-Elektronik)', 'Rüstet günstige MMA/FLUX-Geräte für WIG auf', 'Sehr sauberer Lichtbogen für Stahl & Edelstahl'],
+                cons: ['NICHT für Aluminium geeignet', 'Spezieller WP-17V Brenner mit Gasventil nötig', 'Etwas höherer Verschleiß an der Elektrodenspitze']
+            },
+            {
+                id: 'mig-mag',
+                category: 'schweissen',
+                name: 'MIG / MAG Schutzgasschweißen',
+                shortDesc: 'Schnell, kraftvoll & einhändig – der Werkstatt-Klassiker inklusive MIG-Löten (CuSi3).',
+                devices: ['MIG/MAG 200 ST Digital', 'MIG/MAG 160 M', 'MIG/MAG 200 Puls Pro'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
+                thickness: '0,8 – 10 mm',
+                consumablesShort: ['Mischgas / Argon', 'Drahtrolle', 'CuSi3 (Löten)'],
+                how: 'Ein Endlos-Schweißdraht läuft automatisch durch den Brenner und schmilzt im Lichtbogen ab, während gleichzeitig Schutzgas ausströmt. Mit speziellem CuSi3-Draht lassen sich sogar verzinkte Bleche & Karosserien schonend MIG-löten.',
+                consumables: ['Mischgas 82/18 (Stahl) oder 98/2 (Edelstahl)', 'Reines Argon 4.6 (für Alu & CuSi3 MIG-Löten)', 'Massivdrahtrolle (Ø 0,8 / 1,0 mm)'],
+                pros: ['Sehr schnell und einhändig bedienbar', 'Einfacher zu erlernen als WIG', 'Vielseitig: Stahl, Edelstahl, Alu & MIG-Löten'],
+                cons: ['Mehr Spritzer als bei WIG', 'Gasflasche nötig & windempfindlich draußen']
+            },
+            {
+                id: 'flux',
+                category: 'schweissen',
+                name: 'FLUX (Fülldraht ohne Gas)',
+                shortDesc: 'Wie MIG/MAG, aber ganz ohne Gasflasche – ideal für draußen, Wind & Montage.',
+                devices: ['Mini FLUX 120 ST Digital', 'Flux 160 ST Digital'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                materials: ['stahl'],
+                thickness: '1 – 5 mm',
+                consumablesShort: ['Fülldrahtrolle', 'Kein Gas nötig!'],
+                how: 'Der Schweißdraht ist innen hohl und mit einem Flussmittel gefüllt. Beim Schmelzen bildet dieses Flussmittel eine eigene Schutzgaswolke und schützt die Naht vor der Luft – genau deshalb brauchst du keine schwere Gasflasche.',
+                consumables: ['Spezielle Fülldrahtrolle (Ø 0,8 / 0,9 / 1,0 mm)', 'Keine Gasflasche nötig!', 'Schlackebürste / Hammer'],
+                pros: ['100% mobil ohne Gasflasche', 'Unempfindlich gegen Wind im Freien', 'Sehr leichte, günstige Einsteigergeräte'],
+                cons: ['Mehr Rauch & Schweißspritzer als MIG/MAG', 'Dünne Schlackeschicht muss entfernt werden', 'Hauptsächlich für normalen Stahl geeignet']
+            },
+            {
+                id: 'mma',
+                category: 'schweissen',
+                name: 'MMA / E-Hand (ARC)',
+                shortDesc: 'Robustes Elektrodenschweißen ohne Gasflasche – perfekt für Baustelle & Reparaturen.',
+                devices: ['ARC 160 MD', 'ARC 200 Synergic Pro'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/kombi-schweissanlagen',
+                materials: ['stahl', 'edelstahl'],
+                thickness: '2 – 10+ mm',
+                consumablesShort: ['Stabelektrode', 'Schlackenhammer', 'Kein Gas nötig!'],
+                how: 'Eine umhüllte Stabelektrode wird in den Elektrodenhalter geklemmt. Beim Zünden verbrennt die Umhüllung, schützt die Naht mit Gas und hinterlässt eine Schlacke, die man nach dem Abkühlen einfach abklopft.',
+                consumables: ['Umhüllte Stabelektroden (Rutil / Basisch)', 'Kein Schutzgas nötig!', 'Schlackenhammer & Drahtbürste'],
+                pros: ['Extrem robust, windunempfindlich & mobil', 'Funktioniert auch bei leicht rostigem Stahl', 'Sehr günstiger Einstieg'],
+                cons: ['Schlacke muss nach jeder Naht abgeklopft werden', 'Nicht geeignet für sehr dünne Bleche (< 2 mm)']
+            },
+            {
+                id: 'ctm',
+                category: 'schweissen',
+                name: 'CTM-Kombigeräte (6-in-1)',
+                shortDesc: 'Die komplette Werkstatt in einem Gerät: WIG, MIG/MAG, Puls, MMA, FLUX & Plasma CUT.',
+                devices: ['CTM-416 Puls Pro', 'CTM-250 Puls Pro'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/Kombi-Schweissgeraet-CTM250',
+                materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
+                thickness: '0,5 – 12 mm (CUT bis ca. 14 mm)',
+                consumablesShort: ['Gas (je Verfahren)', 'Druckluft (für CUT)', 'Div. Brenner'],
+                how: 'Ein CTM-Gerät vereint bis zu sechs einzelne Maschinen in einem einzigen kompakten Gehäuse. Über das digitale Bedienfeld schaltest du blitzschnell zwischen WIG, MIG/MAG, Puls, FLUX, E-Hand und dem integrierten Plasmaschneider (CUT) um.',
+                consumables: ['Argon / Mischgas (je nach gewähltem Schweißmodus)', 'Kompressor für Druckluft (für CUT-Modus)', 'Passende Brenner & Drahtrollen'],
+                pros: ['Maximale Flexibilität bei minimalem Platzbedarf', 'Oft günstiger als Einzelgeräte zu kaufen', 'Deckt fast jede Aufgabe in Werkstatt & Garage ab'],
+                cons: ['Etwas schwerer als reine Solo-Geräte', 'Umbau der Brenner/Gasschläuche beim Wechsel nötig']
+            },
+            {
+                id: 'plasma',
+                category: 'schneiden',
+                name: 'Plasmaschneiden (CUT)',
+                shortDesc: 'Blitzschnelles Trennen aller leitfähigen Metalle mit Strom & Druckluft.',
+                devices: ['CUT 50 P Digital', 'AC/DC WIG 200 CUT ST'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/plasmaschneider-cut-50-p',
+                categoryUrl: 'https://www.stahlwerk-schweissgeraete.de/Plasmaschneider-CUT',
+                materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
+                thickness: '1 – 14 mm (Trennschnitt bis ca. 18 mm)',
+                consumablesShort: ['Druckluft (Kompressor)', 'CUT-Düse & Elektrode'],
+                how: 'Ein extrem heißer elektrischer Lichtbogen wird mit Druckluft durch eine feine Düse gepresst. Dieser Plasmastrahl schmilzt das Metall sofort auf und bläst es aus der Schnittfuge – ganz ohne teure Gasflaschen.',
+                consumables: ['Kompressor für Druckluft (kein Schutzgas!)', 'Wasserabscheider (empfohlen)', 'Verschleißteile: Schneiddüsen & Elektroden'],
+                pros: ['Schneidet Stahl, Edelstahl, Alu & Kupfer mühelos', 'Viel schneller & sauberer als die Flex bei Formen', 'Keine Gasflaschen nötig (nur Strom & Luft)'],
+                cons: ['Kompressor zwingend erforderlich', 'Relativ laut & leichte Funken-/Rauchentwicklung']
+            },
+            {
+                id: 'laser',
+                category: 'schneiden',
+                name: 'Faserlaser (Schweißen/Schneiden/Reinigen)',
+                shortDesc: 'Die High-End-Lösung für Werkstatt & Industrie: blitzschnell, präzise & minimaler Verzug.',
+                devices: ['STAHLWERK Laser-Serie'],
+                productUrl: 'https://www.stahlwerk-schweissgeraete.de/Laserschweissgeraet',
+                materials: ['stahl', 'edelstahl', 'alu', 'kupfer'],
+                thickness: '0,5 – 6+ mm',
+                consumablesShort: ['Argon / Stickstoff', 'Schutzgläser', 'Laser-Düsen'],
+                how: 'Ein hochkonzentrierter Faserlaserstrahl bündelt extreme Energie auf einem winzigen Punkt. Dadurch lässt sich ein und dasselbe Gerät oft zum blitzschnellen Schweißen, präzisen Schneiden und sogar zum Entrosten/Reinigen nutzen.',
+                consumables: ['Schutzgas (Argon oder Stickstoff)', 'Optische Schutzgläser & Düsen', 'Spezielle Laser-Schutzbrille (Pflicht!)'],
+                pros: ['Extrem hohe Geschwindigkeit & kaum Verzug', '3 Funktionen in einem System (Schweißen/Schneiden/Reinigen)', 'Sehr einfache Nahtoptik nach kurzer Einweisung'],
+                cons: ['Deutlich höhere Anschaffungskosten', 'Strenge Sicherheitsauflagen (Laserschutzbrille/Kabine)']
+            }
+        ];
 
-    <!-- TAB 2: PARAMETER-RECHNER -->
-    <section id="tab-rechner" class="tab-panel">
-      <div class="calc-layout">
-        <div class="panel">
-          <h2>Interaktiver Schweißparameter-Rechner</h2>
-          <div class="form-group">
-            <label for="calc-proc">Verfahren wählen</label>
-            <select id="calc-proc">
-              <option value="WIG">WIG (AC/DC &amp; DC / Lift-TIG)</option>
-              <option value="MAG">MIG/MAG (Schutzgas-Draht)</option>
-              <option value="MMA">E-Hand / MMA (Stabelektrode)</option>
-            </select>
-          </div>
+        const matBadgesMap = {
+            stahl: { label: 'Stahl', cls: 'bg-slate-800 text-slate-200 border-slate-600' },
+            edelstahl: { label: 'Edelstahl', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+            alu: { label: 'Aluminium', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+            kupfer: { label: 'Kupfer/Messing', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' }
+        };
 
-          <div class="form-group">
-            <label for="calc-mat">Material wählen</label>
-            <select id="calc-mat">
-              <option value="Stahl">Stahl (Baustahl / Schwarzstahl)</option>
-              <option value="Chromstahl">Chromstahl (Edelstahl / V2A / V4A)</option>
-              <option value="Aluminium">Aluminium (nur AC bei WIG!)</option>
-            </select>
-          </div>
+        // 2. HAUPT-TABS STEUERN
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-panel').forEach(panel => {
+                    panel.classList.add('hidden');
+                    panel.classList.remove('block');
+                });
+                const activePanel = document.getElementById(`tab-${target}`);
+                if (activePanel) {
+                    activePanel.classList.remove('hidden');
+                    activePanel.classList.add('block');
+                }
+            });
+        });
 
-          <div class="form-group">
-            <label for="calc-thick">Materialdicke: <strong id="thick-display">4 mm</strong></label>
-            <input type="range" id="calc-thick" min="1" max="10" step="0.5" value="4" />
-            <div class="quick-btns">
-              <button class="chip" data-thick="2">2 mm</button>
-              <button class="chip" data-thick="3">3 mm</button>
-              <button class="chip active" data-thick="4">4 mm</button>
-              <button class="chip" data-thick="5">5 mm</button>
-              <button class="chip" data-thick="6">6 mm</button>
-              <button class="chip" data-thick="8">8 mm</button>
-            </div>
-          </div>
+        // 3. FILTER & KARTEN-RENDERING
+        let currentCat = 'alle';
+        let currentMat = 'alle';
+        const gridEl = document.getElementById('process-grid');
+        const countEl = document.getElementById('results-count');
 
-          <div class="note-banner" id="calc-note">
-            Richtwerte für Stumpfnähte in waagerechter Position (PA). Bei Kehlnähten ca. +10–15 % Stromstärke einplanen.
-          </div>
-        </div>
+        function renderCards() {
+            const filtered = processesData.filter(p => {
+                const matchCat = currentCat === 'alle' || p.category === currentCat;
+                const matchMat = currentMat === 'alle' || p.materials.includes(currentMat);
+                return matchCat && matchMat;
+            });
 
-        <div class="panel">
-          <h2>Empfohlene Richtwerte</h2>
-          <div class="result-grid">
-            <div class="stat-card">
-              <div class="stat-label">Stromstärke</div>
-              <div class="stat-value" id="res-amps">120 – 145 A</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Stromart / Polung</div>
-              <div class="stat-value" id="res-mode" style="font-size:1.1rem;">DC (Minuspol)</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Schutzgas</div>
-              <div class="stat-value" id="res-gas" style="font-size:1.05rem;">Argon 4.6 (7–9 L/min)</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Elektrode / Draht</div>
-              <div class="stat-value" id="res-wire" style="font-size:1.05rem;">2,4 mm Wolfram</div>
-            </div>
-          </div>
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Verfahren' : 'Verfahren'} angezeigt`;
 
-          <div style="margin-top:20px;">
-            <h3 style="font-size:1rem; margin-bottom:6px;">WIG-Schnellreferenz: 4 mm, 5 mm &amp; 6 mm</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Material</th>
-                  <th>4 mm</th>
-                  <th>5 mm</th>
-                  <th>6 mm</th>
-                  <th>Stromart</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Stahl</strong></td>
-                  <td>120–145 A</td>
-                  <td>150–175 A</td>
-                  <td>180–210 A</td>
-                  <td>DC–</td>
-                </tr>
-                <tr>
-                  <td><strong>Chromstahl</strong></td>
-                  <td>105–130 A</td>
-                  <td>130–160 A</td>
-                  <td>155–185 A</td>
-                  <td>DC–</td>
-                </tr>
-                <tr>
-                  <td><strong>Aluminium</strong></td>
-                  <td>145–175 A</td>
-                  <td>180–215 A</td>
-                  <td>210–250 A*</td>
-                  <td>AC</td>
-                </tr>
-              </tbody>
-            </table>
-            <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;">
-              *Ab 6 mm Aluminium empfiehlt sich leichtes Vorwärmen oder ein 250–300 A Gerät.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+            if (filtered.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-steel-900 rounded-2xl border border-slate-800">
+                        <p class="text-slate-400 font-medium">Keine STAHLWERK-Verfahren für diese Filterkombination gefunden.</p>
+                    </div>`;
+                return;
+            }
 
-    <!-- TAB 3: GUIDE -->
-    <section id="tab-guide" class="tab-panel">
-      <div class="guide-grid">
-        <div class="panel">
-          <h2>Zündarten beim WIG-Schweißen</h2>
-          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:12px;">
-            Je nach STAHLWERK-Gerät wird der Lichtbogen unterschiedlich gestartet:
-          </p>
-          <ul style="padding-left:18px; color:#d6dfeb; font-size:0.93rem; display:flex; flex-direction:column; gap:10px;">
-            <li><strong>HF-Zündung (Hochfrequenz):</strong> Berührungslose Zündung auf Knopfdruck. Standard bei echten STAHLWERK WIG-Geräten. Kein Verschleiß der Wolframspitze.</li>
-            <li><strong>Lift-TIG (Lift-Arc):</strong> Elektrode kurz auf das Werkstück tippen und anheben – der Lichtbogen startet sauber ohne Hochfrequenz-Störungen. Typisch bei MIG/MAG- oder MMA-Kombigeräten mit optionalem <strong>WP-17V Ventilbrenner</strong>.</li>
-            <li><strong>Kratzzündung (Scratch):</strong> Wie ein Streichholz anreißen. Einfach, kann aber die Spitze schneller verunreinigen.</li>
-          </ul>
-        </div>
+            gridEl.innerHTML = filtered.map(p => {
+                const isWeld = p.category === 'schweissen';
+                const badgeCls = isWeld
+                    ? 'bg-sw-500/15 text-sw-400 border border-sw-500/30'
+                    : 'bg-sky-500/15 text-sky-400 border border-sky-500/30';
+                const badgeText = isWeld ? '🔥 Schweißen' : '✂️ Schneiden / Reinigen';
 
-        <div class="panel">
-          <h2>Welches Schutzgas wofür?</h2>
-          <ul style="padding-left:18px; color:#d6dfeb; font-size:0.93rem; display:flex; flex-direction:column; gap:10px;">
-            <li><strong>Argon 4.6 (100 % rein):</strong> Für <strong>WIG</strong> (alle Metalle) und <strong>MIG Aluminium</strong>. Schützt zuverlässig vor Sauerstoff.</li>
-            <li><strong>Mischgas 82/18 (82 % Argon / 18 % CO₂):</strong> Standardgas für <strong>MAG Stahl</strong> (schönes Nahtbild, wenig Spritzer).</li>
-            <li><strong>Mischgas 97,5/2,5 (Argon / CO₂):</strong> Für <strong>MAG Edelstahl / Chromstahl</strong>.</li>
-            <li><strong>Kein Gas nötig:</strong> Bei <strong>MMA / E-Hand</strong> (Schlackenmantel schützt), <strong>FLUX / Fülldraht</strong> (Füllung erzeugt Schutzgas) und <strong>CUT Plasma</strong> (nur Druckluft).</li>
-          </ul>
-        </div>
+                const matHtml = p.materials.map(m => {
+                    const info = matBadgesMap[m];
+                    return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${info.cls}">${info.label}</span>`;
+                }).join('');
 
-        <div class="panel">
-          <h2>Wolframelektroden Farbcodes</h2>
-          <ul style="padding-left:18px; color:#d6dfeb; font-size:0.93rem; display:flex; flex-direction:column; gap:10px;">
-            <li><span class="color-dot" style="background:#38bdf8;"></span><strong>Blau (WL20 – Lanthan 2 %):</strong> Allrounder für <strong>Stahl, Chromstahl &amp; Aluminium</strong> (AC &amp; DC).</li>
-            <li><span class="color-dot" style="background:#9ca3af;"></span><strong>Grau (WC20 – Cerium 2 %):</strong> Sehr gute Zündeigenschaften, ideal für dünne Bleche &amp; DC.</li>
-            <li><span class="color-dot" style="background:#22c55e;"></span><strong>Grün (WP – rein Wolfram):</strong> Klassisch für <strong>AC Aluminium</strong> (bildet eine runde Kalotte).</li>
-            <li><span class="color-dot" style="background:#eab308;"></span><strong>Gold (WL15 – Lanthan 1,5 %):</strong> Langlebige Allround-Elektrode ähnlich Blau.</li>
-          </ul>
-        </div>
-      </div>
+                const devicesHtml = p.devices.slice(0, 2).map(d =>
+                    `<span class="text-[11px] text-slate-300 bg-steel-950 border border-slate-800 px-2 py-0.5 rounded">${d}</span>`
+                ).join('');
 
-      <div class="note-banner">
-        <strong>Tipp für Einsteiger:</strong> Für saubere Nähte in <strong>Aluminium</strong> per WIG brauchst du zwingend ein <strong>AC/DC-Gerät</strong> (Wechselstrom bricht die Oxidschicht auf). Ein reines DC- oder Lift-TIG-Gerät schweißt perfekt Stahl und Edelstahl, aber <em>kein</em> Aluminium.
-      </div>
-    </section>
-  </main>
+                return `
+                <article onclick="openModal('${p.id}')" class="group bg-steel-900 border border-slate-800 hover:border-sw-500/70 rounded-2xl p-5 shadow-lg hover:shadow-sw-500/10 transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex-1 min-w-0">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full mb-2.5 ${badgeCls}">${badgeText}</span>
+                                <h3 class="text-lg font-extrabold text-white group-hover:text-sw-400 transition leading-snug">${p.name}</h3>
+                            </div>
+                            <div class="w-[72px] h-[72px] shrink-0 rounded-xl bg-steel-950 border border-slate-800 group-hover:border-sw-500/40 p-1.5 flex items-center justify-center transition">
+                                ${processSvgs[p.id] || ''}
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-snug mb-4">${p.shortDesc}</p>
 
-  <!-- MODAL -->
-  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modal-close" aria-label="Schließen">&times;</button>
-      <div class="modal-header">
-        <div class="modal-icon" id="m-icon"></div>
-        <div>
-          <span class="badge" id="m-badge"></span>
-          <h2 id="m-title" style="font-size:1.5rem;"></h2>
-          <p id="m-sub" style="color:var(--muted); font-size:0.92rem; margin-top:4px;"></p>
-        </div>
-      </div>
+                        <!-- Materialien -->
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            ${matHtml}
+                        </div>
+                    </div>
 
-      <p id="m-desc" style="color:#dbe3ee; font-size:0.97rem; line-height:1.6;"></p>
-
-      <div class="modal-grid">
-        <div class="info-box">
-          <h4>Benötigtes Zubehör &amp; Gas</h4>
-          <ul id="m-consumables"></ul>
-        </div>
-        <div class="info-box">
-          <h4>Stärken &amp; typischer Einsatz</h4>
-          <ul id="m-pros"></ul>
-        </div>
-      </div>
-
-      <div class="modal-grid">
-        <div class="info-box">
-          <h4>Geeignete Materialien</h4>
-          <p id="m-mats" style="font-size:0.92rem; color:#d6dfeb;"></p>
-        </div>
-        <div class="info-box">
-          <h4>Typische Materialdicke</h4>
-          <p id="m-thick" style="font-size:0.92rem; color:#d6dfeb;"></p>
-        </div>
-      </div>
-
-      <div style="margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-        <span id="m-tip" style="font-size:0.86rem; color:var(--muted);"></span>
-        <a id="m-link" class="btn-primary" href="#" target="_blank" rel="noopener">Zum Gerät bei STAHLWERK ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    Übersichts-Guide für STAHLWERK Schweiß- &amp; Schneidgeräte • Alle Stromstärke-Angaben sind Praxis-Richtwerte und können je nach Nahtart, Position und Gerät variieren.
-  </footer>
-
-  <script>
-    const ICONS = {
-      wig_acdc: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="60" width="68" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-        <path d="M22 14h20l6 20H16l6-20z" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <path d="M29 34h6l-3 18-3-18z" fill="#38bdf8"/>
-        <path d="M32 52c-5 2-6 8 0 8s5-6 0-8z" fill="#f97316"/>
-        <path d="M58 24l-20 30" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-        <text x="50" y="18" fill="#fb923c" font-size="10" font-weight="bold">AC/DC</text>
-      </svg>`,
-      wig_dc: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="60" width="68" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-        <path d="M24 14h18l6 20H18l6-20z" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <path d="M30 34h6l-3 18-3-18z" fill="#94a3b8"/>
-        <path d="M33 52l-4 8h8l-4-8z" fill="#facc15"/>
-        <path d="M58 26L38 55" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
-        <text x="50" y="18" fill="#94a3b8" font-size="10" font-weight="bold">DC HF</text>
-      </svg>`,
-      lift_tig: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="60" width="68" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-        <path d="M24 16h16l5 18H19l5-18z" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <path d="M29 34h6l-3 17-3-17z" fill="#38bdf8"/>
-        <path d="M32 58v-6m0 0l-3 3m3-3l3 3" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="58" cy="24" r="7" stroke="#fb923c" stroke-width="2"/>
-        <path d="M58 17v14M51 24h14" stroke="#fb923c" stroke-width="2"/>
-      </svg>`,
-      mig_mag: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="22" cy="26" r="14" stroke="#fb923c" stroke-width="3" fill="#1e293b"/>
-        <circle cx="22" cy="26" r="4" fill="#fb923c"/>
-        <path d="M36 26h14v18" stroke="#cbd5e1" stroke-width="2.5"/>
-        <path d="M44 40h12l-3 12h-6l-3-12z" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <path d="M50 52v8" stroke="#facc15" stroke-width="2.5"/>
-        <rect x="8" y="62" width="64" height="8" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-      </svg>`,
-      flux: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="22" cy="26" r="13" stroke="#34d399" stroke-width="3" fill="#1e293b"/>
-        <path d="M35 26h15v18" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4 2"/>
-        <path d="M44 40h12l-3 12h-6l-3-12z" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <path d="M48 56c2-3 4-3 6 0" stroke="#f97316" stroke-width="2"/>
-        <rect x="8" y="62" width="64" height="8" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-        <text x="8" y="54" fill="#34d399" font-size="9" font-weight="bold">NO GAS</text>
-      </svg>`,
-      mma: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="62" width="64" height="8" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-        <path d="M52 14L26 52" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-        <path d="M52 14L26 52" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="25" cy="54" r="5" fill="#facc15"/>
-        <path d="M18 58l-4 2M32 58l4 2" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
-      </svg>`,
-      ctm: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="14" width="52" height="52" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
-        <text x="40" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">CTM</text>
-        <text x="40" y="48" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">6-in-1</text>
-        <circle cx="26" cy="58" r="2.5" fill="#fb923c"/>
-        <circle cx="40" cy="58" r="2.5" fill="#38bdf8"/>
-        <circle cx="54" cy="58" r="2.5" fill="#facc15"/>
-      </svg>`,
-      cut: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M32 10h16v22l-4 10h-8l-4-10V10z" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <path d="M40 42v28" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-        <path d="M40 42v28" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-        <rect x="8" y="54" width="26" height="10" rx="1.5" fill="#334155"/>
-        <rect x="46" y="54" width="26" height="10" rx="1.5" fill="#334155"/>
-      </svg>`,
-      laser: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="28" y="10" width="24" height="18" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-        <line x1="40" y1="28" x2="40" y2="62" stroke="#f87171" stroke-width="3"/>
-        <circle cx="40" cy="60" r="6" fill="rgba(248,113,113,0.35)"/>
-        <circle cx="40" cy="60" r="2.5" fill="#fff"/>
-        <rect x="8" y="60" width="64" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-      </svg>`
-    };
-
-    const PROCESSES = [
-      {
-        id: "wig_acdc",
-        name: "WIG AC/DC",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.wig_acdc,
-        sub: "Der Präzisions-Allrounder inkl. Aluminium",
-        short: "Schweißt nahezu alle Metalle inkl. Aluminium sauber, spritzerfrei und mit perfekter Optik.",
-        desc: "Beim WIG AC/DC Schweißen brennt ein ruhiger Lichtbogen zwischen einer nicht abschmelzenden Wolframelektrode und dem Werkstück. Im AC-Modus (Wechselstrom) wird die harte Oxidschicht von Aluminium aufgebrochen. Im DC-Modus (Gleichstrom) schweißt du perfekt Stahl, Edelstahl, Kupfer und Titan.",
-        materials: ["Stahl", "Chromstahl", "Aluminium", "Kupfer"],
-        thickness: "0,5 mm – ca. 6 mm (ab 6 mm Alu ggf. vorwärmen)",
-        consumables: ["Argon 4.6 Schutzgas", "Wolframelektroden (z.B. Blau WL20)", "Schweißstäbe (Alu, Stahl, VA)"],
-        pros: ["Höchste Nahtqualität & Optik", "Kein Spritzerflug", "Einziges WIG-Verfahren für Aluminium"],
-        tip: "Für Aluminium unbedingt AC-Modus + reines Argon 4.6 verwenden.",
-        url: "https://www.stahlwerk-schweissgeraete.de/WIG-Schweissgeraete-AC-DC"
-      },
-      {
-        id: "wig_dc",
-        name: "WIG DC (HF)",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.wig_dc,
-        sub: "Präzision für Stahl & Edelstahl",
-        short: "Berührungslose HF-Zündung für extrem saubere Nähte an Stahl, Chromstahl und Kupfer.",
-        desc: "Reine DC-Geräte arbeiten ausschließlich mit Gleichstrom. Sie sind günstiger als AC/DC-Geräte und ideal für Schlossereien, Geländerbau, Auspuffanlagen und alle Arbeiten an Stahl und Edelstahl.",
-        materials: ["Stahl", "Chromstahl", "Kupfer"],
-        thickness: "0,5 mm – ca. 6 mm",
-        consumables: ["Argon 4.6 Schutzgas", "Wolframelektroden (Grau WC20 / Blau WL20)", "Schweißstäbe passend zum Werkstoff"],
-        pros: ["Saubere HF-Zündung auf Knopfdruck", "Günstiger als AC/DC", "Sehr ruhiger, präziser Lichtbogen"],
-        tip: "Nicht für Aluminium geeignet – dafür brauchst du ein AC/DC-Gerät.",
-        url: "https://www.stahlwerk-schweissgeraete.de/WIG-Schweissgeraete-DC"
-      },
-      {
-        id: "lift_tig",
-        name: "Lift-TIG (Lift-Arc)",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.lift_tig,
-        sub: "WIG-Funktion in Kombi- & MMA-Geräten",
-        short: "Startet den WIG-Lichtbogen durch kurzes Auftippen und Anheben – meist mit WP-17V Brenner.",
-        desc: "Viele STAHLWERK MIG/MAG- und MMA-Geräte bieten zusätzlich Lift-TIG an. Dabei wird die Wolframelektrode kurz auf das Blech getippt und angehoben, um den Lichtbogen zu zünden – ganz ohne Hochfrequenz (HF). Ein optionaler WP-17V Ventilbrenner regelt das Gas direkt am Brenner.",
-        materials: ["Stahl", "Chromstahl"],
-        thickness: "1,0 mm – ca. 5 mm",
-        consumables: ["WP-17V Ventilbrenner (meist Zubehör)", "Argon 4.6 Schutzgas", "Wolframelektroden & Stäbe"],
-        pros: ["Ideal als Zweitfunktion im Gerät", "Keine HF-Störung empfindlicher Elektronik", "Sehr günstig nachrüstbar"],
-        tip: "Nur DC – perfekt für Stahl & Edelstahl, kein Aluminium.",
-        url: "https://www.stahlwerk-schweissgeraete.de/WIG-Schweissgeraete-DC"
-      },
-      {
-        id: "mig_mag",
-        name: "MIG/MAG",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.mig_mag,
-        sub: "Schnell, einfach & ideal für Stahlbau",
-        short: "Motorisch geförderter Schweißdraht von der Rolle – perfekt für schnelle, lange Nähte.",
-        desc: "Beim MIG/MAG-Schweißen wird ein Draht automatisch durch den Brenner vorgeschoben und schmilzt gleichzeitig als Zusatzmaterial ab. Du kannst dich voll auf die Brennerführung konzentrieren – daher das beste Verfahren für Einsteiger und zügiges Arbeiten.",
-        materials: ["Stahl", "Chromstahl", "Aluminium"],
-        thickness: "1,0 mm – ca. 10 mm (je nach Stromstärke)",
-        consumables: ["Mischgas 82/18 (Stahl) oder Argon (Alu)", "Drahtrolle (SG2 Stahl, VA oder Alu)", "Passende Stromdüsen & Drahtführungsseele"],
-        pros: ["Sehr hohe Schweißgeschwindigkeit", "Leicht zu erlernen", "Ideal für Bleche, Rahmen und Reparaturen"],
-        tip: "Für Aluminium wird eine Teflonseele und eine U-Nut-Antriebsrolle empfohlen.",
-        url: "https://www.stahlwerk-schweissgeraete.de/MIG-MAG-Schweissgeraete"
-      },
-      {
-        id: "flux",
-        name: "FLUX (Fülldraht)",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.flux,
-        sub: "Schweißen komplett ohne Gasflasche",
-        short: "Spezialdraht mit integrierter Füllung erzeugt das Schutzgas selbst – ideal für draußen.",
-        desc: "Viele STAHLWERK MIG-Geräte können auf FLUX umgestellt werden. Der hohle Fülldraht enthält ein Pulver, das beim Schweißen vergast und die Schmelze vor Luft schützt. Perfekt für Reparaturen im Freien bei Wind.",
-        materials: ["Stahl"],
-        thickness: "1,0 mm – ca. 6 mm",
-        consumables: ["Fülldraht-Rolle (z.B. 0,8 oder 1,0 mm)", "Kein Schutzgas nötig!", "Schlackenhammer & Drahtbürste"],
-        pros: ["Extrem mobil (keine Gasflasche)", "Windunempfindlich im Freien", "Schnell einsatzbereit"],
-        tip: "Mehr Spritzer und eine dünne Schlackenschicht als bei klassischem MAG.",
-        url: "https://www.stahlwerk-schweissgeraete.de/Fuelldraht-Schweissgeraete"
-      },
-      {
-        id: "mma",
-        name: "MMA / E-Hand",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.mma,
-        sub: "Robust, günstig & wetterfest",
-        short: "Schweißen mit umhüllten Stabelektroden – ideal für Baustellen und dickere Stähle.",
-        desc: "Das älteste und robusteste elektrische Schweißverfahren. Die Umhüllung der Elektrode verbrennt und bildet Schutzgas sowie Schlacke. Es funktioniert auch bei Wind, leichtem Rost und im Freien ohne Gasflasche.",
-        materials: ["Stahl", "Chromstahl"],
-        thickness: "2,0 mm – 12 mm+",
-        consumables: ["Stabelektroden (rutil oder basisch)", "Schlackenhammer & Bürste", "Kein Schutzgas nötig!"],
-        pros: ["Sehr günstige Geräte", "Funktioniert bei Wind & Wetter", "Keine Gasflasche schleppen"],
-        tip: "Für dünne Bleche unter 1,5 mm weniger geeignet.",
-        url: "https://www.stahlwerk-schweissgeraete.de/MMA-ARC-Elektroden-Schweissgeraete"
-      },
-      {
-        id: "ctm",
-        name: "CTM 6-in-1 Kombigeräte",
-        badge: "Kombigerät",
-        type: "combo",
-        icon: ICONS.ctm,
-        sub: "Alles in einer einzigen Maschine",
-        short: "Vereint MIG/MAG, FLUX, MMA, Lift-TIG und oft auch Plasma CUT in einem kompakten Gehäuse.",
-        desc: "Die STAHLWERK CTM-Serie ist die Lösung für Werkstätten mit wenig Platz: Du schweißt Bleche mit MIG/MAG, trennst Stahl mit Plasma CUT und nutzt MMA oder Lift-TIG für Reparaturen – alles ohne mehrere Geräte zu kaufen.",
-        materials: ["Stahl", "Chromstahl", "Aluminium"],
-        thickness: "Schweißen 1–8 mm | Schneiden bis ca. 14 mm",
-        consumables: ["Je nach gewähltem Modus: Draht, Gas, Elektroden oder Druckluft"],
-        pros: ["Maximale Flexibilität auf kleinem Raum", "Starkes Preis-Leistungs-Verhältnis", "Ideal für Hobby & Werkstatt"],
-        tip: "Prüfe vor dem Kauf, ob du ein AC/DC-Modell (für Alu-WIG) brauchst.",
-        url: "https://www.stahlwerk-schweissgeraete.de/CTM-Kombi-Schweissgeraete"
-      },
-      {
-        id: "cut",
-        name: "Plasma CUT",
-        badge: "Schneiden",
-        type: "cut",
-        icon: ICONS.cut,
-        sub: "Blitzschnelle Schnitte mit Druckluft",
-        short: "Trennt Stahl, Edelstahl und Aluminium sauber mit heißem Plasmastrahl – nur Kompressor nötig.",
-        desc: "Ein elektrischer Lichtbogen erhitzt Druckluft zu einem extrem heißen Plasmastrahl, der das Metall lokal aufschmilzt und aus der Schnittfuge bläst. Funktioniert auf allen elektrisch leitfähigen Metallen – auch lackiert oder leicht angerostet.",
-        materials: ["Stahl", "Chromstahl", "Aluminium", "Kupfer"],
-        thickness: "1 mm – ca. 14–20 mm (je nach Modell)",
-        consumables: ["Druckluft-Kompressor (ca. 4–5 bar)", "Verschleißteile: Düse, Elektrode, Schutzkappe", "Wasserabscheider empfohlen"],
-        pros: ["Schneller als Flex oder Säge", "Auch geschwungene Kurvenschnitte möglich", "Kein teures Gas notwendig"],
-        tip: "Qualitätsschnitte sind immer etwas dünner als die maximale Trennschnitt-Angabe.",
-        url: "https://www.stahlwerk-schweissgeraete.de/Plasmaschneider-CUT"
-      },
-      {
-        id: "laser",
-        name: "Faserlaser (Schweißen / Reinigen)",
-        badge: "Schweißen",
-        type: "weld",
-        icon: ICONS.laser,
-        sub: "Hightech-Geschwindigkeit & minimaler Verzug",
-        short: "Moderne Handlaser für blitzschnelle, hauchfeine Nähte mit minimaler Nacharbeit.",
-        desc: "STAHLWERK bietet auch Faserlaser-Geräte an. Durch den gebündelten Laserstrahl entsteht nur extrem wenig Wärme im Werkstück – Bleche verziehen sich kaum und die Nähte sind extrem sauber und schnell gezogen.",
-        materials: ["Stahl", "Chromstahl", "Aluminium"],
-        thickness: "0,5 mm – ca. 4–6 mm",
-        consumables: ["Schutzgas (Argon oder Stickstoff)", "Laserschutzausrüstung (Brille / Kabine!)", "Optional Drahtvorschub"],
-        pros: ["Bis zu 4× schneller als WIG", "Minimaler Wärmeverzug", "Sehr einfache Handhabung nach Einweisung"],
-        tip: "Strenge Lasersicherheit (Schutzbrille & geschlossener Bereich) ist Pflicht!",
-        url: "https://www.stahlwerk-schweissgeraete.de/Laser-Schweissgeraete"
-      }
-    ];
-
-    let activeType = "all";
-    let activeMat = "all";
-
-    const cardsGrid = document.getElementById("cards-grid");
-
-    function renderCards() {
-      const filtered = PROCESSES.filter(p => {
-        const matchType = activeType === "all" || p.type === activeType;
-        const matchMat = activeMat === "all" || p.materials.includes(activeMat);
-        return matchType && matchMat;
-      });
-
-      if (filtered.length === 0) {
-        cardsGrid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:40px 0;">Keine Verfahren für diese Filterkombination gefunden.</p>`;
-        return;
-      }
-
-      cardsGrid.innerHTML = filtered.map(p => {
-        const badgeClass = p.type === "cut" ? "badge-cut" : p.type === "combo" ? "badge-combo" : "badge-weld";
-        return `
-          <article class="card" data-id="${p.id}">
-            <div class="card-top">
-              <div class="icon-box">${p.icon}</div>
-              <div>
-                <span class="badge ${badgeClass}">${p.badge}</span>
-                <h3>${p.name}</h3>
-              </div>
-            </div>
-            <p class="card-desc">${p.short}</p>
-            <div class="meta-row">
-              ${p.materials.map(m => `<span class="mat-tag">${m}</span>`).join("")}
-            </div>
-            <div class="card-footer">
-              <span class="detail-link">Details ansehen →</span>
-              <a class="shop-link" href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">STAHLWERK ↗</a>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      document.querySelectorAll(".card").forEach(card => {
-        card.addEventListener("click", () => openModal(card.dataset.id));
-      });
-    }
-
-    // Filters
-    document.querySelectorAll("#type-filters .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#type-filters .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeType = btn.dataset.type;
-        renderCards();
-      });
-    });
-
-    document.querySelectorAll("#mat-filters .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#mat-filters .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeMat = btn.dataset.mat;
-        renderCards();
-      });
-    });
-
-    // Modal
-    const backdrop = document.getElementById("modal-backdrop");
-    function openModal(id) {
-      const p = PROCESSES.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("m-icon").innerHTML = p.icon;
-      const badge = document.getElementById("m-badge");
-      badge.textContent = p.badge;
-      badge.className = "badge " + (p.type === "cut" ? "badge-cut" : p.type === "combo" ? "badge-combo" : "badge-weld");
-      document.getElementById("m-title").textContent = p.name;
-      document.getElementById("m-sub").textContent = p.sub;
-      document.getElementById("m-desc").textContent = p.desc;
-      document.getElementById("m-consumables").innerHTML = p.consumables.map(c => `<li>${c}</li>`).join("");
-      document.getElementById("m-pros").innerHTML = p.pros.map(c => `<li>${c}</li>`).join("");
-      document.getElementById("m-mats").textContent = p.materials.join(", ");
-      document.getElementById("m-thick").textContent = p.thickness;
-      document.getElementById("m-tip").textContent = "💡 " + p.tip;
-      document.getElementById("m-link").href = p.url;
-      backdrop.classList.add("open");
-      backdrop.setAttribute("aria-hidden", "false");
-    }
-
-    function closeModal() {
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-    }
-    document.getElementById("modal-close").addEventListener("click", closeModal);
-    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    // Calculator
-    const procEl = document.getElementById("calc-proc");
-    const matEl = document.getElementById("calc-mat");
-    const thickEl = document.getElementById("calc-thick");
-    const thickDisp = document.getElementById("thick-display");
-
-    function updateCalc() {
-      const proc = procEl.value;
-      const mat = matEl.value;
-      const t = parseFloat(thickEl.value);
-      thickDisp.textContent = t.toFixed(1).replace(".0", "") + " mm";
-
-      document.querySelectorAll(".quick-btns .chip").forEach(b => {
-        b.classList.toggle("active", parseFloat(b.dataset.thick) === t);
-      });
-
-      let minA = 0, maxA = 0, mode = "", gas = "", wire = "";
-      if (proc === "WIG") {
-        if (mat === "Stahl") {
-          minA = Math.round(t * 30); maxA = Math.round(t * 36);
-          mode = "DC (Minuspol)"; gas = "Argon 4.6 (7–9 L/min)";
-        } else if (mat === "Chromstahl") {
-          minA = Math.round(t * 26); maxA = Math.round(t * 32);
-          mode = "DC (Minuspol)"; gas = "Argon 4.6 (7–9 L/min)";
-        } else {
-          minA = Math.round(t * 36); maxA = Math.round(t * 43);
-          mode = "AC (Wechselstrom)"; gas = "Argon 4.6 (8–11 L/min)";
+                    <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">Materialdicke:</span>
+                            <span class="font-bold text-slate-200">${p.thickness}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${devicesHtml}
+                        </div>
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-sw-400 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                                Details &amp; Zubehör
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                            <a href="${p.productUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[11px] font-bold bg-steel-950 hover:bg-sw-500 text-slate-200 hover:text-white border border-slate-700 hover:border-sw-500 px-2.5 py-1.5 rounded-lg transition inline-flex items-center gap-1">
+                                Zum Gerät bei STAHLWERK ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
         }
-        wire = t <= 2 ? "1,6 mm Wolfram" : t <= 4.5 ? "2,4 mm Wolfram" : "3,2 mm Wolfram";
-      } else if (proc === "MAG") {
-        if (mat === "Stahl") {
-          minA = Math.round(t * 28 + 20); maxA = Math.round(t * 34 + 30);
-          mode = "DC+ (Pluspol Brenner)"; gas = "Mischgas 82/18 (10–14 L/min)";
-        } else if (mat === "Chromstahl") {
-          minA = Math.round(t * 25 + 15); maxA = Math.round(t * 30 + 25);
-          mode = "DC+ (Pluspol Brenner)"; gas = "Mischgas 97,5/2,5";
-        } else {
-          minA = Math.round(t * 32 + 25); maxA = Math.round(t * 38 + 35);
-          mode = "DC+ (MIG Alu)"; gas = "Argon 4.6 (12–16 L/min)";
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-slate-500';
+                });
+                btn.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-sw-500 text-white shadow-sm';
+                currentCat = btn.dataset.cat;
+                renderCards();
+            });
+        });
+
+        document.querySelectorAll('.mat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.mat-btn').forEach(b => {
+                    b.className = 'mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-steel-850 text-slate-300 border border-slate-700 hover:border-slate-500';
+                });
+                btn.className = 'mat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-200 text-steel-950 border border-slate-200';
+                currentMat = btn.dataset.mat;
+                renderCards();
+            });
+        });
+
+        // 4. MODAL LOGIK
+        const modalEl = document.getElementById('detail-modal');
+
+        function openModal(id) {
+            const p = processesData.find(item => item.id === id);
+            if (!p) return;
+
+            const isWeld = p.category === 'schweissen';
+            const badge = document.getElementById('modal-cat-badge');
+            badge.textContent = isWeld ? '🔥 Schweißverfahren' : '✂️ Schneiden / Reinigen';
+            badge.className = isWeld
+                ? 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sw-500/20 text-sw-400 border border-sw-500/30'
+                : 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30';
+
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-subtitle').textContent = p.shortDesc;
+            document.getElementById('modal-thickness').textContent = p.thickness;
+            document.getElementById('modal-how').textContent = p.how;
+
+            const svgContainer = document.getElementById('modal-svg-container');
+            if (svgContainer) {
+                svgContainer.innerHTML = processSvgs[p.id] || '';
+            }
+
+            let linksHtml = `<a href="${p.productUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sw-500 hover:bg-sw-600 text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5 shadow-lg shadow-sw-500/20">Zum Gerät bei STAHLWERK ↗</a>`;
+            if (p.categoryUrl) {
+                linksHtml += `<a href="${p.categoryUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-steel-850 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1">Alle Geräte der Kategorie ↗</a>`;
+            }
+            document.getElementById('modal-links').innerHTML = linksHtml;
+
+            document.getElementById('modal-devices').innerHTML = p.devices.map(d =>
+                `<span class="text-xs font-bold bg-steel-950 text-white border border-slate-700 px-3 py-1 rounded-lg">${d}</span>`
+            ).join('');
+
+            document.getElementById('modal-materials').innerHTML = p.materials.map(m => {
+                const info = matBadgesMap[m];
+                return `<span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${info.cls}">${info.label}</span>`;
+            }).join('');
+
+            document.getElementById('modal-consumables').innerHTML = p.consumables.map(c =>
+                `<span class="text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/25 px-3 py-1.5 rounded-lg">${c}</span>`
+            ).join('');
+
+            document.getElementById('modal-pros').innerHTML = p.pros.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('modal-cons').innerHTML = p.cons.map(item => `<li>${item}</li>`).join('');
+
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+            document.body.style.overflow = 'hidden';
         }
-        wire = t <= 2.5 ? "0,8 mm Draht" : t <= 6 ? "1,0 mm Draht" : "1,2 mm Draht";
-      } else {
-        minA = Math.round(t * 24 + 15); maxA = Math.round(t * 30 + 25);
-        mode = mat === "Aluminium" ? "Nicht empfohlen" : "DC (je nach Elektrode)";
-        gas = "Kein Gas nötig";
-        wire = t <= 3 ? "2,5 mm Stabelektrode" : t <= 6 ? "3,2 mm Stabelektrode" : "4,0 mm Stabelektrode";
-      }
 
-      document.getElementById("res-amps").textContent = `${minA} – ${maxA} A`;
-      document.getElementById("res-mode").textContent = mode;
-      document.getElementById("res-gas").textContent = gas;
-      document.getElementById("res-wire").textContent = wire;
-    }
+        function closeModal() {
+            modalEl.classList.add('hidden');
+            modalEl.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
 
-    procEl.addEventListener("change", updateCalc);
-    matEl.addEventListener("change", updateCalc);
-    thickEl.addEventListener("input", updateCalc);
-    document.querySelectorAll(".quick-btns .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        thickEl.value = btn.dataset.thick;
-        updateCalc();
-      });
-    });
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('close-modal-footer-btn').addEventListener('click', closeModal);
+        modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) closeModal(); });
 
-    renderCards();
-    updateCalc();
-  </script>
+        // 5. PARAMETER-RECHNER LOGIK
+        let calcProc = 'wig';
+        let calcMat = 'edelstahl';
+        let calcMM = 5;
+
+        const sliderEl = document.getElementById('thickness-slider');
+        const thickDisplayEl = document.getElementById('thickness-display');
+
+        function updateCalculator() {
+            thickDisplayEl.textContent = `${calcMM} mm`;
+            sliderEl.value = calcMM;
+
+            document.querySelectorAll('.quick-mm-btn').forEach(btn => {
+                const mm = parseInt(btn.dataset.quickMm, 10);
+                btn.className = (mm === calcMM)
+                    ? 'quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sw-500/20 text-sw-400 border border-sw-500 transition cursor-pointer'
+                    : 'quick-mm-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-steel-850 text-slate-300 border border-slate-700 hover:border-sw-500 transition cursor-pointer';
+            });
+
+            let ampsMin = 0, ampsMax = 0, formula = '', polarity = '';
+            let elecLabel = '', elecVal = '', elecNote = '';
+            let gasVal = '', gasFlow = '';
+            let fillerLabel = '', fillerVal = '', fillerNote = '';
+            let tip = '';
+
+            if (calcProc === 'wig') {
+                elecLabel = 'Wolframelektrode';
+                fillerLabel = 'WIG-Schweißstab';
+                gasVal = 'Argon 4.6 (100%)';
+
+                if (calcMat === 'stahl') {
+                    ampsMin = Math.round(calcMM * 30);
+                    ampsMax = Math.round(calcMM * 37);
+                    formula = 'Faustformel: ca. 30–37 A pro mm (Stahl DC−)';
+                    polarity = 'DC− (Gleichstrom)';
+                    elecVal = calcMM <= 2 ? 'Ø 1,6 mm' : (calcMM <= 6 ? 'Ø 2,4 mm' : 'Ø 3,2 mm');
+                    elecNote = 'Farbe: Gold / Lila (WL15 / E3)';
+                    gasFlow = calcMM <= 3 ? 'ca. 5 – 7 L/min' : 'ca. 7 – 10 L/min';
+                    fillerVal = calcMM <= 2 ? 'Ø 1,6 mm' : (calcMM <= 5 ? 'Ø 2,0 – 2,4 mm' : 'Ø 2,4 – 3,2 mm');
+                    fillerNote = 'SG2 / W3Si1 Schweißstab';
+                    tip = calcMM >= 5
+                        ? 'Praxis-Tipp: Bei 5–6 mm Stahl die Kanten ggf. leicht anfasen (V-Naht) oder etwas vorwärmen, damit ein 200-A-Gerät sauber durchschweißt.'
+                        : 'Praxis-Tipp: Stahl vor dem WIG-Schweißen blank schleifen (kein Rost, Öl oder Zunder).';
+                } else if (calcMat === 'edelstahl') {
+                    ampsMin = Math.round(calcMM * 27);
+                    ampsMax = Math.round(calcMM * 35);
+                    formula = 'Faustformel: ca. 27–35 A pro mm (Chromstahl DC−)';
+                    polarity = 'DC− (Gleichstrom)';
+                    elecVal = calcMM <= 2 ? 'Ø 1,6 mm' : (calcMM <= 6 ? 'Ø 2,4 mm' : 'Ø 3,2 mm');
+                    elecNote = 'Farbe: Gold / Lila (WL15 / E3)';
+                    gasFlow = calcMM <= 3 ? 'ca. 6 – 8 L/min' : 'ca. 8 – 12 L/min';
+                    fillerVal = calcMM <= 2 ? 'Ø 1,6 mm' : (calcMM <= 5 ? 'Ø 2,0 – 2,4 mm' : 'Ø 2,4 – 3,2 mm');
+                    fillerNote = 'Edelstahl-Stab (z.B. 1.4316)';
+                    tip = 'Praxis-Tipp: Bei Chromstahl die Puls-Funktion nutzen (falls vorhanden), um Anlauffarben und Verzug gering zu halten.';
+                } else {
+                    ampsMin = Math.round(calcMM * 40);
+                    ampsMax = Math.round(calcMM * 50);
+                    formula = 'Faustformel: ca. 40–50 A pro mm (Aluminium AC)';
+                    polarity = 'AC (Wechselstrom)';
+                    elecVal = calcMM <= 3 ? 'Ø 1,6 – 2,4 mm' : (calcMM <= 6 ? 'Ø 2,4 – 3,2 mm' : 'Ø 3,2 – 4,0 mm');
+                    elecNote = 'Farbe: Grün (WP) / Lila (E3)';
+                    gasFlow = calcMM <= 3 ? 'ca. 7 – 9 L/min' : 'ca. 9 – 12 L/min';
+                    fillerVal = calcMM <= 2 ? 'Ø 1,6 – 2,0 mm' : (calcMM <= 5 ? 'Ø 2,4 mm' : 'Ø 3,2 mm');
+                    fillerNote = 'AlMg / AlSi Schweißstab';
+                    tip = 'Praxis-Tipp: Bei Alu zwingend den AC-Modus einschalten, um die Oxidschicht aufzubrechen. Vorher mit Edelstahlbürste reinigen! Ab 5 mm leicht vorwärmen.';
+                }
+            } else if (calcProc === 'migmag') {
+                elecLabel = 'Drahtdurchmesser';
+                fillerLabel = 'Drahtvorschub (ca.)';
+
+                if (calcMat === 'alu') {
+                    ampsMin = Math.round(calcMM * 32);
+                    ampsMax = Math.round(calcMM * 40);
+                    formula = 'MIG-Richtwert: ca. 32–40 A pro mm (Aluminium)';
+                    polarity = 'DC+ (Pluspol am Brenner)';
+                    elecVal = calcMM <= 4 ? 'Ø 1,0 mm' : 'Ø 1,2 mm';
+                    elecNote = 'Alu-Draht (Teflonseele nötig)';
+                    gasVal = 'Argon 4.6 (100%)';
+                    gasFlow = 'ca. 14 – 18 L/min';
+                    fillerVal = calcMM <= 4 ? '6 – 9 m/min' : '8 – 12 m/min';
+                    fillerNote = 'AlMg / AlSi Massivdraht';
+                    tip = 'Praxis-Tipp: Für Alu-MIG reines Argon 4.6 und eine Teflonseele im Brenner verwenden.';
+                } else if (calcMat === 'edelstahl') {
+                    ampsMin = Math.round(calcMM * 28);
+                    ampsMax = Math.round(calcMM * 36);
+                    formula = 'MAG-Richtwert: ca. 28–36 A pro mm (Chromstahl)';
+                    polarity = 'DC+ (Pluspol am Brenner)';
+                    elecVal = calcMM <= 3 ? 'Ø 0,8 mm' : 'Ø 1,0 mm';
+                    elecNote = 'Edelstahl-Drahtrolle';
+                    gasVal = 'Mischgas 98/2 (M12)';
+                    gasFlow = 'ca. 12 – 15 L/min';
+                    fillerVal = calcMM <= 4 ? '5 – 8 m/min' : '7 – 11 m/min';
+                    fillerNote = 'Edelstahldraht (z.B. 1.4316)';
+                    tip = 'Praxis-Tipp: Für Edelstahl das CO₂-arme Mischgas 98/2 nutzen, damit die Naht rostfrei bleibt.';
+                } else {
+                    ampsMin = Math.round(calcMM * 30);
+                    ampsMax = Math.round(calcMM * 40);
+                    formula = 'MAG-Richtwert: ca. 30–40 A pro mm (Stahl)';
+                    polarity = 'DC+ (Pluspol am Brenner)';
+                    elecVal = calcMM <= 3 ? 'Ø 0,8 mm' : 'Ø 1,0 mm';
+                    elecNote = 'Baustahl-Draht (SG2)';
+                    gasVal = 'Mischgas 82/18 (C18)';
+                    gasFlow = 'ca. 12 – 16 L/min';
+                    fillerVal = calcMM <= 4 ? '5 – 8,5 m/min' : '8 – 12 m/min';
+                    fillerNote = 'Standard-Drahtrolle';
+                    tip = 'Praxis-Tipp: Für verzinkte Dünnbleche statt Stahl-Draht einfach CuSi3-Draht + reines Argon (MIG-Löten) nutzen.';
+                }
+            } else { // MMA
+                elecLabel = 'Stabelektroden-Ø';
+                fillerLabel = 'Gasbedarf';
+                gasVal = 'Kein Gas nötig!';
+                gasFlow = 'Schutz durch Umhüllung';
+                fillerVal = 'Entfällt';
+                fillerNote = 'Schlacke abklopfen';
+
+                if (calcMat === 'alu') {
+                    ampsMin = 0; ampsMax = 0;
+                    formula = 'Hinweis: E-Hand ist für Alu unüblich.';
+                    polarity = 'Nicht empfohlen';
+                    elecVal = '—';
+                    elecNote = 'Besser WIG AC/DC oder MIG';
+                    tip = 'Aluminium lässt sich mit Stabelektroden kaum sauber schweißen. Bitte oben WIG oder MIG/MAG auswählen.';
+                } else {
+                    const d = calcMM <= 2 ? 2.0 : (calcMM <= 4 ? 2.5 : (calcMM <= 7 ? 3.2 : 4.0));
+                    ampsMin = Math.round(d * 30);
+                    ampsMax = Math.round(d * 40);
+                    formula = `Faustformel E-Hand: ca. 30–40 A pro mm Elektroden-Ø (${d.toFixed(1).replace('.', ',')} mm)`;
+                    polarity = calcMat === 'edelstahl' ? 'DC+ (Gleichstrom)' : 'DC− / AC';
+                    elecVal = `Ø ${d.toFixed(1).replace('.', ',')} mm`;
+                    elecNote = calcMat === 'edelstahl' ? 'Edelstahl-Stabelektrode' : 'Rutil- / Basisch-Elektrode';
+                    tip = 'Praxis-Tipp: Perfekt für draußen bei Wind! Ab 5–6 mm Materialdicke einfach eine Wurzel- und danach eine Decklage schweißen.';
+                }
+            }
+
+            document.getElementById('calc-amps').innerHTML = (ampsMin === 0 && ampsMax === 0)
+                ? `<span class="text-2xl text-rose-400 font-bold">Nicht empfohlen</span>`
+                : `${ampsMin} – ${ampsMax} <span class="text-2xl text-sw-400">A</span>`;
+            document.getElementById('calc-formula').textContent = formula;
+            document.getElementById('calc-polarity').textContent = polarity;
+            document.getElementById('calc-elec-label').textContent = elecLabel;
+            document.getElementById('calc-electrode').textContent = elecVal;
+            document.getElementById('calc-electrode-note').textContent = elecNote;
+            document.getElementById('calc-gas').textContent = gasVal;
+            document.getElementById('calc-gas-flow').textContent = gasFlow;
+            document.getElementById('calc-filler-label').textContent = fillerLabel;
+            document.getElementById('calc-filler').textContent = fillerVal;
+            document.getElementById('calc-filler-note').textContent = fillerNote;
+            document.getElementById('calc-tip').textContent = tip;
+        }
+
+        document.querySelectorAll('.calc-proc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.calc-proc-btn').forEach(b => {
+                    b.className = 'calc-proc-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer border-slate-700 bg-steel-850 text-slate-300 hover:border-slate-500';
+                });
+                btn.className = 'calc-proc-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer border-sw-500 bg-sw-500/15 text-sw-400';
+                calcProc = btn.dataset.calcProc;
+                updateCalculator();
+            });
+        });
+
+        document.querySelectorAll('.calc-mat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.calc-mat-btn').forEach(b => {
+                    b.className = 'calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-slate-700 bg-steel-850 text-slate-300 hover:border-slate-500';
+                });
+                const m = btn.dataset.calcMat;
+                if (m === 'edelstahl') {
+                    btn.className = 'calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-emerald-500 bg-emerald-500/15 text-emerald-300';
+                } else if (m === 'alu') {
+                    btn.className = 'calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-sky-500 bg-sky-500/15 text-sky-300';
+                } else {
+                    btn.className = 'calc-mat-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border-2 transition cursor-pointer border-slate-300 bg-slate-700 text-white';
+                }
+                calcMat = m;
+                updateCalculator();
+            });
+        });
+
+        sliderEl.addEventListener('input', e => {
+            calcMM = parseInt(e.target.value, 10);
+            updateCalculator();
+        });
+
+        document.querySelectorAll('.quick-mm-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                calcMM = parseInt(btn.dataset.quickMm, 10);
+                updateCalculator();
+            });
+        });
+
+        // Initialisierung
+        renderCards();
+        updateCalculator();
+    </script>
 </body>
 </html>
